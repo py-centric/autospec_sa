@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autospec.pycentric.cloud/specs/vehicle_catalog.schema.json",
+  "title": "AutoSpec SA Verified Vehicle Catalog",
+  "description": "Shared Web + Flutter Mobile contract for verified South African vehicle specifications with explicit source provenance, integer-cent ZAR pricing, and honest null representation for unstated OEM fields.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "regionCode",
+    "currencyCode",
+    "verifiedAt",
+    "totalModels",
+    "vehicles"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "regionCode": {
+      "type": "string",
+      "const": "ZA"
+    },
+    "currencyCode": {
+      "type": "string",
+      "const": "ZAR"
+    },
+    "verifiedAt": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "totalModels": {
+      "type": "integer",
+      "minimum": 25
+    },
+    "vehicles": {
+      "type": "array",
+      "minItems": 25,
+      "items": {
+        "$ref": "#/$defs/VehicleRecord"
+      }
+    }
+  },
+  "$defs": {
+    "VehicleTrim": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "priceZar",
+        "priceCents",
+        "sourceUrl",
+        "verifiedAt",
+        "powerKw",
+        "powerHp",
+        "torqueNm",
+        "drivetrain",
+        "gearbox",
+        "fuelEconomyL100km",
+        "zeroTo100Sec",
+        "quarterMileSec",
+        "quarterMileTrapKmh",
+        "wheelSize",
+        "brakeSummary"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "engineLabel": { "type": ["string", "null"] },
+        "priceZar": { "type": "integer", "minimum": 1 },
+        "priceCents": { "type": "integer", "minimum": 100 },
+        "sourceUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "verifiedAt": { "type": "string", "format": "date" },
+        "dateIntroduced": { "type": ["string", "null"] },
+        "doors": { "type": ["integer", "null"], "minimum": 2, "maximum": 6 },
+        "powerKw": { "type": "integer", "minimum": 1 },
+        "powerHp": { "type": "integer", "minimum": 1 },
+        "torqueNm": { "type": "integer", "minimum": 1 },
+        "drivetrain": { "type": "string" },
+        "gearbox": { "type": "string" },
+        "fuelEconomyL100km": { "type": ["number", "null"], "minimum": 0 },
+        "energyConsumptionKwh100km": { "type": ["number", "null"], "minimum": 0 },
+        "claimedRangeKm": { "type": ["number", "null"], "minimum": 0 },
+        "zeroTo100Sec": { "type": ["number", "null"] },
+        "quarterMileSec": { "type": ["number", "null"] },
+        "quarterMileTrapKmh": { "type": ["number", "null"] },
+        "wheelSize": { "type": ["string", "null"] },
+        "brakeSummary": { "type": ["string", "null"] },
+        "keyDifferences": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "PerformanceMetrics": {
+      "type": "object",
+      "required": [
+        "zeroTo100Sec",
+        "quarterMileSec",
+        "quarterMileTrapKmh",
+        "topSpeedKmh",
+        "kerbWeightKg"
+      ],
+      "properties": {
+        "zeroTo100Sec": { "type": ["number", "null"] },
+        "zeroTo200Sec": { "type": ["number", "null"] },
+        "quarterMileSec": { "type": ["number", "null"] },
+        "quarterMileTrapKmh": { "type": ["number", "null"] },
+        "topSpeedKmh": { "type": ["number", "null"] },
+        "kerbWeightKg": { "type": ["number", "null"] }
+      }
+    },
+    "VehicleRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "brand",
+        "model",
+        "generation",
+        "year",
+        "category",
+        "bodyStyle",
+        "sourceUrl",
+        "verifiedAt",
+        "basePriceCents",
+        "basePriceZar",
+        "powertrainType",
+        "engineCode",
+        "engineCapacityCc",
+        "fuelType",
+        "powerKw",
+        "powerHp",
+        "torqueNm",
+        "drivetrain",
+        "gearbox",
+        "fuelEconomyL100km",
+        "claimedRangeKm",
+        "performance",
+        "trims"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "brand": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "generation": { "type": "string" },
+        "year": { "type": "integer", "minimum": 2020, "maximum": 2030 },
+        "category": { "type": "string", "enum": ["car", "motorbike"] },
+        "bodyStyle": {
+          "type": "string",
+          "enum": [
+            "Hatchback",
+            "Hot Hatch",
+            "Bakkie 4x4",
+            "Performance Coupe",
+            "SUV / Crossover",
+            "Executive Sedan",
+            "Superbike",
+            "Adventure Bike",
+            "Naked Sport"
+          ]
+        },
+        "sourceUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "verifiedAt": { "type": "string", "format": "date" },
+        "dateIntroduced": { "type": ["string", "null"] },
+        "doors": { "type": ["integer", "null"] },
+        "basePriceCents": { "type": "integer", "minimum": 100 },
+        "basePriceZar": { "type": "integer", "minimum": 1 },
+        "powertrainType": { "type": "string", "enum": ["EV", "PHEV", "HEV", "ICE"] },
+        "engineCode": { "type": "string" },
+        "engineCapacityCc": { "type": ["integer", "null"] },
+        "aspiration": { "type": "string" },
+        "fuelType": {
+          "type": "string",
+          "enum": ["Electric", "Plug-in Hybrid", "Hybrid", "Petrol", "Diesel"]
+        },
+        "powerKw": { "type": "integer", "minimum": 1 },
+        "powerHp": { "type": "integer", "minimum": 1 },
+        "torqueNm": { "type": "integer", "minimum": 1 },
+        "drivetrain": { "type": "string" },
+        "gearbox": { "type": "string" },
+        "fuelEconomyL100km": { "type": ["number", "null"] },
+        "energyConsumptionKwh100km": { "type": ["number", "null"] },
+        "claimedRangeKm": { "type": ["number", "null"] },
+        "warranty": { "type": "string" },
+        "servicePlan": { "type": "string" },
+        "everydaySummary": { "type": "string" },
+        "performance": { "$ref": "#/$defs/PerformanceMetrics" },
+        "trims": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/VehicleTrim" }
+        }
+      }
+    }
+  }
+}

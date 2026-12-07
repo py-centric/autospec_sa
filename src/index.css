@@ -1,0 +1,593 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    scrollbar-gutter: stable;
+    --font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  :root[data-theme="light"],
+  :root[data-theme="contrast"] {
+    color-scheme: light;
+  }
+
+  .dark,
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+:root[data-theme="contrast"] body,
+:root[data-theme="contrast"] .bg-\[\#F6F7F9\],
+:root[data-theme="contrast"] .bg-white,
+:root[data-theme="contrast"] .bg-slate-50,
+:root[data-theme="contrast"] .bg-slate-100 {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+:root[data-theme="contrast"] .text-slate-900,
+:root[data-theme="contrast"] .text-slate-800,
+:root[data-theme="contrast"] .text-slate-700,
+:root[data-theme="contrast"] .text-slate-600,
+:root[data-theme="contrast"] .text-slate-500 {
+  color: #000000 !important;
+}
+
+:root[data-theme="contrast"] .border-slate-200,
+:root[data-theme="contrast"] .border-slate-300,
+:root[data-theme="contrast"] button,
+:root[data-theme="contrast"] select,
+:root[data-theme="contrast"] input {
+  border-color: #000000 !important;
+}
+
+:root[data-theme="contrast"] * {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.web-footer {
+  margin-block-start: auto;
+  padding: 0.9rem 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.print-only-header,
+.print-only-tyre-report,
+.print-only-pdf-report {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-motion-safe {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 12mm 16mm 12mm;
+    @bottom-left {
+      content: "AutoSpec SA · Vehicle Specification Report";
+      font-family: "JetBrains Mono", monospace;
+      font-size: 8pt;
+      color: #64748b;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 8pt;
+      color: #475569;
+    }
+  }
+
+  @page :first {
+    margin-top: 12mm;
+  }
+
+  html,
+  html.dark,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 10pt !important;
+    line-height: 1.4 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide interactive navigation, filters, search bars, action buttons, recall toasts, hover overlays, and footers */
+  header,
+  nav,
+  footer,
+  button:not(.print-keep),
+  input[type="range"],
+  [role="group"],
+  [role="status"],
+  [aria-label="Directory filters"],
+  [aria-label="Recent searches"],
+  [aria-label="Driver onboarding profile summary"],
+  [data-print-hide="true"],
+  .hover-action-overlay,
+  .no-print {
+    display: none !important;
+  }
+
+  /* When Vehicle Detail Modal is open, print only the vehicle specification sheet */
+  body:has([role="dialog"]) main {
+    display: none !important;
+  }
+
+  [role="dialog"] {
+    position: static !important;
+    inset: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    display: block !important;
+    backdrop-filter: none !important;
+  }
+
+  [role="dialog"] > div {
+    display: block !important;
+    flex: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+
+  /* Break out of flex/scroll wrappers so Chromium/WebKit honor A4 multi-page pagination & 100% width */
+  [role="dialog"] .overflow-y-auto,
+  [role="dialog"] .overflow-x-auto,
+  main .overflow-x-auto,
+  .spec-sheet-content,
+  .print-spec-sheet-tab,
+  .print-table-wrapper {
+    display: block !important;
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .print-spec-sheet-tab > section,
+  .print-spec-sheet-tab > div,
+  .print-full-width {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .print-text-wrap {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+  }
+
+  /* Guarantee crisp dark text on white paper when printing from dark mode while preserving photos & vector charts */
+  html.dark #root,
+  html.dark #root > div,
+  html.dark [role="dialog"],
+  html.dark [role="dialog"] *:not(img):not(svg):not(path):not(circle):not(rect):not(polyline):not(line):not(text):not(g):not(.print-tyre-bar-track):not(.print-tyre-bar-fill-perf):not(.print-tyre-bar-fill-dur),
+  html.dark main,
+  html.dark main *:not(img):not(svg):not(path):not(circle):not(rect):not(polyline):not(line):not(text):not(g):not(.print-tyre-bar-track):not(.print-tyre-bar-fill-perf):not(.print-tyre-bar-fill-dur) {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  select {
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    appearance: none !important;
+  }
+
+  /* Typographic pagination hygiene: prevent orphaned headings and awkward single-line breaks */
+  h1,
+  h2,
+  h3,
+  h4,
+  .print-section-heading,
+  .print-keep-with-next {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  p,
+  li,
+  figcaption {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Allow long-form report sections to span multiple A4 pages cleanly while keeping compact cards intact */
+  article,
+  .print-keep-together {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-flow-section {
+    display: block !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    margin-bottom: 6mm !important;
+  }
+
+  /* Images, figures, and vector charts scale cleanly to A4 bounds and never split mid-frame across pages */
+  img,
+  figure,
+  .print-figure,
+  .print-chart-frame {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    max-width: 100% !important;
+  }
+
+  img {
+    display: block;
+    height: auto;
+    max-height: 115mm !important;
+    object-fit: contain;
+    image-rendering: auto;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-figure {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 4mm 0 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 4px !important;
+    overflow: hidden !important;
+    background: #f8fafc !important;
+  }
+
+  .print-hero-image-frame {
+    width: 100% !important;
+    max-height: 76mm !important;
+    overflow: hidden !important;
+    background: #f1f5f9 !important;
+  }
+
+  .print-hero-image {
+    width: 100% !important;
+    height: 72mm !important;
+    max-height: 76mm !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+
+  .print-figure figcaption {
+    break-before: avoid !important;
+    page-break-before: avoid !important;
+    padding: 5px 8px !important;
+    font-size: 8.5pt !important;
+    color: #334155 !important;
+    background: #f8fafc !important;
+    border-top: 1px solid #e2e8f0 !important;
+  }
+
+  .print-chart-frame {
+    width: 100% !important;
+    max-height: 98mm !important;
+    padding: 6px 8px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+  }
+
+  .print-chart-frame svg {
+    width: 100% !important;
+    max-height: 74mm !important;
+    height: auto !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Main Technical Specifications Table scales to 100% A4 width and forces a page break after */
+  .print-main-spec-table,
+  [data-testid="main-tech-spec-table"] {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    break-after: page !important;
+    page-break-after: always !important;
+    margin-bottom: 0 !important;
+  }
+
+  .print-page-break-before {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .print-page-break-after {
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+
+  /* Multi-page A4 Long-Form Table Formatting: repeat headers/footers across page splits, keep rows intact */
+  table,
+  .print-long-table {
+    display: table !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    table-layout: auto !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    margin-bottom: 4mm !important;
+  }
+
+  thead,
+  .print-long-table thead {
+    display: table-header-group !important;
+  }
+
+  tfoot,
+  .print-long-table tfoot {
+    display: table-footer-group !important;
+  }
+
+  tbody,
+  .print-long-table tbody {
+    display: table-row-group !important;
+  }
+
+  tr,
+  .print-long-table tr {
+    display: table-row !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid #cbd5e1 !important;
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  .print-long-table thead th {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    border-top: 1px solid #94a3b8 !important;
+    border-bottom: 1.5px solid #64748b !important;
+    padding: 5px 6px !important;
+    font-size: 8.5pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-long-table tbody td {
+    padding: 4.5px 6px !important;
+    font-size: 8.5pt !important;
+    vertical-align: top !important;
+    color: #0f172a !important;
+  }
+
+  .print-long-table tbody tr:nth-child(even) td {
+    background-color: #f8fafc !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-long-table tfoot td,
+  .print-long-table tfoot th {
+    background-color: #f1f5f9 !important;
+    border-top: 1.5px solid #475569 !important;
+    border-bottom: 1.5px solid #475569 !important;
+    padding: 5px 6px !important;
+    font-size: 8.5pt !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Ensure the tire performance and durability comparison table is always visible and A4-formatted in printed reports */
+  .print-only-tyre-report {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 16px !important;
+    break-before: auto;
+  }
+
+  .print-tyre-comparison-section,
+  [data-testid$="trim-tyre-comparison-table"] {
+    display: block !important;
+    visibility: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .print-tyre-comparison-section .print-tyre-summary-banner {
+    display: block !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .print-tyre-comparison-table {
+    display: table !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: auto !important;
+    font-size: 8.5pt !important;
+  }
+
+  .print-tyre-comparison-table thead {
+    display: table-header-group !important;
+  }
+
+  .print-tyre-comparison-table tbody {
+    display: table-row-group !important;
+  }
+
+  .print-tyre-comparison-table tr {
+    display: table-row !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-tyre-comparison-table th,
+  .print-tyre-comparison-table td {
+    display: table-cell !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    white-space: normal !important;
+    padding: 5px 5px !important;
+    vertical-align: top !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+  .print-tyre-comparison-table th.no-print,
+  .print-tyre-comparison-table td.no-print {
+    display: none !important;
+  }
+
+  .print-tyre-bar-track {
+    background-color: #e2e8f0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-tyre-bar-fill-perf {
+    background-color: #c93b2b !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-tyre-bar-fill-dur {
+    background-color: #059669 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Print-only masthead displaying AutoSpec SA logo and current report date */
+  .print-only-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    width: 100% !important;
+    border-bottom: 2px solid #0f172a !important;
+    padding: 0 0 10px 0 !important;
+    margin: 0 0 14px 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-only-header-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  .print-only-header-logo {
+    width: 34px !important;
+    height: 34px !important;
+    flex-shrink: 0 !important;
+    display: block !important;
+  }
+
+  .print-only-header-meta {
+    text-align: right !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    color: #1e293b !important;
+  }
+
+  /* Formatted Vehicle PDF Report (Technical Specs, Vehicle Photography, OEM Tyre Comparison & 5-Year Market Value Trend) */
+  .print-only-pdf-report,
+  .print-pdf-report-sheet {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  /* When the structured PDF Report is active in print mode, suppress duplicate interactive tab content */
+  body:has(.print-pdf-report-sheet) .print-screen-modal-body,
+  body:has(.print-pdf-report-sheet) .print-only-header,
+  body:has(.print-pdf-report-sheet) .print-only-tyre-report {
+    display: none !important;
+  }
+}
+
+
+

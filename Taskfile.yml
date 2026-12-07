@@ -1,0 +1,61 @@
+version: '3'
+
+tasks:
+  install:
+    desc: Install Bun web dependencies and Flutter mobile packages
+    cmds:
+      - bun install
+      - cmd: flutter pub get
+        dir: mobile
+
+  lint:
+    desc: Type-check TypeScript web app and analyze Flutter mobile starter
+    cmds:
+      - bun run lint
+      - cmd: flutter analyze
+        dir: mobile
+
+  fmt:
+    desc: Format Dart mobile sources and verify zero em-dash typography
+    cmds:
+      - cmd: dart format lib test
+        dir: mobile
+      - python3 -c "import pathlib, sys; bad = [str(p) for p in pathlib.Path('.').rglob('*') if p.is_file() and p.suffix in {'.ts','.tsx','.js','.json','.md','.toml','.yml','.yaml','.html','.css','.dart'} and not any(x in p.parts for x in ('node_modules','dist-afrihost','dist','.git','.dart_tool','build')) and ('\u2014' in p.read_text(errors='ignore') or '\u2013' in p.read_text(errors='ignore'))]; sys.exit(print('Em/en-dash violations:', bad) or 1) if bad else print('Zero em/en-dash check passed')"
+
+  test:
+    desc: Run Bun unit and provenance tests plus Flutter mobile tests
+    cmds:
+      - bun test
+      - cmd: flutter test
+        dir: mobile
+
+  build:
+    desc: Build production zero-CDN Afrihost static PWA bundle
+    cmds:
+      - bun run build
+
+  audit:
+    desc: Run secret scan and zero em-dash constitutional checks
+    cmds:
+      - gitleaks detect --no-banner --redact --source .
+      - python3 -c "import pathlib, sys; bad = [str(p) for p in pathlib.Path('.').rglob('*') if p.is_file() and p.suffix in {'.ts','.tsx','.js','.json','.md','.toml','.yml','.yaml','.html','.css','.dart'} and not any(x in p.parts for x in ('node_modules','dist-afrihost','dist','.git','.dart_tool','build')) and ('\u2014' in p.read_text(errors='ignore') or '\u2013' in p.read_text(errors='ignore'))]; sys.exit(print('Em/en-dash violations:', bad) or 1) if bad else print('Zero em/en-dash check passed')"
+
+  package:afrihost:
+    desc: Verify tests and build production Afrihost static deployment bundle in dist-afrihost/
+    cmds:
+      - bun run lint
+      - bun test
+      - bun run build
+      - ls -la dist-afrihost/
+
+  package:android:
+    desc: Run Flutter tests and build release Android APK
+    dir: mobile
+    cmds:
+      - flutter test
+      - flutter build apk --release
+
+  clean:
+    desc: Remove build artifacts and generated bundles
+    cmds:
+      - rm -rf dist dist-afrihost mobile/build

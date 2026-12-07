@@ -1,0 +1,21 @@
+{
+  "name": "AutoSpec SA - Vehicle Specs & TCO Intelligence",
+  "short_name": "AutoSpec SA",
+  "description": "Zero-CDN South African vehicle specification directory, NaTIS/VIN decoder, and integer-cent ZAR TCO calculator.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0E14",
+  "theme_color": "#C93B2B",
+  "lang": "en-ZA",
+  "categories": ["utilities", "finance", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

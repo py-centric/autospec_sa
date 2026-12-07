@@ -1,0 +1,175 @@
+openapi: 3.1.0
+info:
+  title: AutoSpec SA Vehicle Catalog & TCO API Contract
+  version: 1.0.0
+  description: >-
+    Shared read-only contract for verified South African retail vehicle specifications,
+    source provenance, integer-cent ZAR pricing, and balloon/fuel TCO calculations
+    consumed by the AutoSpec SA Web PWA and Flutter Mobile client.
+  license:
+    name: LicenseRef-PyCentric-Proprietary
+servers:
+  - url: https://autospec.pycentric.cloud/api/v1
+    description: Production South Africa static/edge catalog endpoint
+paths:
+  /catalog/verified:
+    get:
+      operationId: getVerifiedCatalog
+      summary: Retrieve the verified December 2026 South African vehicle catalog
+      parameters:
+        - name: brand
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: bodyStyle
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - Hatchback
+              - Hot Hatch
+              - Bakkie 4x4
+              - Performance Coupe
+              - SUV / Crossover
+              - Executive Sedan
+        - name: powertrainType
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [EV, PHEV, HEV, ICE]
+        - name: maxPriceCents
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+            minimum: 100
+      responses:
+        '200':
+          description: Verified South African catalog response
+          content:
+            application/json:
+              schema:
+                $ref: './vehicle_catalog.schema.json'
+  /catalog/vehicles/{vehicleId}:
+    get:
+      operationId: getVehicleById
+      summary: Retrieve a single verified vehicle with all representative SA trims
+      parameters:
+        - name: vehicleId
+          in: path
+          required: true
+          schema:
+            type: string
+            example: toyota-hilux-sa
+      responses:
+        '200':
+          description: Verified vehicle detail record
+          content:
+            application/json:
+              schema:
+                $ref: './vehicle_catalog.schema.json#/$defs/VehicleRecord'
+        '404':
+          description: Vehicle not found in verified catalog
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+  /tco/estimate:
+    post:
+      operationId: calculateTcoEstimate
+      summary: Calculate integer-cent ZAR monthly installment, balloon residual, and fuel cost
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TcoRequest'
+      responses:
+        '200':
+          description: Deterministic integer-cent ZAR TCO breakdown
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TcoResponse'
+components:
+  schemas:
+    TcoRequest:
+      type: object
+      required:
+        - vehiclePriceCents
+        - depositPct
+        - balloonPct
+        - annualInterestRatePct
+        - termMonths
+        - monthlyKm
+        - fuelPriceCentsPerLitre
+      properties:
+        vehiclePriceCents:
+          type: integer
+          format: int64
+          minimum: 100
+        depositPct:
+          type: number
+          minimum: 0
+          maximum: 80
+        balloonPct:
+          type: number
+          minimum: 0
+          maximum: 45
+        annualInterestRatePct:
+          type: number
+          minimum: 0
+          maximum: 35
+        termMonths:
+          type: integer
+          minimum: 12
+          maximum: 84
+        monthlyKm:
+          type: integer
+          minimum: 0
+        fuelEconomyL100km:
+          type:
+            - number
+            - 'null'
+        fuelPriceCentsPerLitre:
+          type: integer
+          format: int64
+          minimum: 0
+    TcoResponse:
+      type: object
+      required:
+        - monthlyInstallmentCents
+        - balloonResidualCents
+        - monthlyFuelCents
+        - totalMonthlyBudgetCents
+      properties:
+        monthlyInstallmentCents:
+          type: integer
+          format: int64
+        balloonResidualCents:
+          type: integer
+          format: int64
+        monthlyFuelCents:
+          type:
+            - integer
+            - 'null'
+          format: int64
+        totalMonthlyBudgetCents:
+          type: integer
+          format: int64
+    ProblemDetails:
+      type: object
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string

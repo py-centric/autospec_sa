@@ -1,0 +1,80 @@
+# PyCentric Workspace Configuration (ADR-L0-CLI-01)
+# Single source of truth for layer taxonomy, engagement tier, licensing, and surface matrix.
+
+schema_version = "1.0.0"
+
+[workspace]
+name = "autospec_sa"
+proprietary = true
+visibility = "private"
+allow_forking = false
+
+[project]
+name = "autospec_sa"
+version = "1.2.0"
+layer = "L3"
+engagement_tier = "internal"
+license_posture = "proprietary-commercial"
+license = "LicenseRef-PyCentric-Proprietary"
+kind = "product"
+language = "typescript"
+description = "AutoSpec SA - Zero-CDN South African vehicle specification directory, NaTIS/VIN decoder, and integer-cent ZAR TCO calculator across Web PWA and Flutter Mobile."
+allow_forking = false
+tags = [
+  "layer3",
+  "react19",
+  "vite",
+  "bun",
+  "pwa",
+  "flutter",
+  "dart",
+  "zar-cents",
+  "south-africa",
+  "automotive",
+  "zero-cdn",
+]
+
+[toolchain]
+bun = ">=1.1.0"
+flutter = ">=3.24.0"
+task = ">=3.38.0"
+git = ">=2.30.0"
+
+[testing]
+fast = "in_process"
+integration = "full_stack"
+
+[surfaces.ui]
+status = "active"
+target = "react19-vite-pwa + flutter-mobile"
+
+[surfaces.web]
+status = "active"
+target = "react19-vite-tailwindcss4-afrihost-pwa"
+
+[surfaces.mobile]
+status = "active"
+target = "flutter-android-ios-offline-catalog"
+
+[surfaces.tui]
+status = "none"
+target = "none"
+
+[surfaces.cli]
+status = "none"
+target = "none"
+
+[surfaces.mcp]
+status = "none"
+target = "none"
+
+[tasks]
+lint = "lint"
+fmt = "fmt"
+test = "test"
+"test:fast" = "test"
+build = "build"
+audit = "audit"
+"package:afrihost" = "package:afrihost"
+"package:android" = "package:android"
+clean = "clean"
