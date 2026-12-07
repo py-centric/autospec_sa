@@ -8,6 +8,7 @@ import {
   formatZar,
   getEffectivePrice,
 } from '../utils/calculations';
+import { BalloonResidualStressTester } from './BalloonResidualStressTester';
 
 interface FinanceCalculatorViewProps {
   initialVehicleId?: string | null;
@@ -675,6 +676,16 @@ export function FinanceCalculatorView({
           </section>
         </div>
       </div>
+
+      <BalloonResidualStressTester
+        vehicleLabel={`${selectedVehicle.brand} ${selectedVehicle.model}`}
+        vehiclePriceCents={
+          useCustomPrice
+            ? BigInt(Math.round(customPriceZar * 100))
+            : (selectedVehicle.basePriceCents ?? BigInt(Math.round(getEffectivePrice(selectedVehicle) * 100)))
+        }
+        basePrimeRatePct={interestRatePct}
+      />
     </div>
   );
 }

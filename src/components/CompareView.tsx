@@ -27,6 +27,7 @@ import {
   formatGroundClearanceSummary,
   getVehicleGroundClearance,
 } from '../data/saGroundClearance';
+import { ThreeWayComparisonMatrix } from './ThreeWayComparisonMatrix';
 
 interface CompareViewProps {
   selectedIds: string[];
@@ -604,6 +605,8 @@ export function CompareView({
           </div>
         ))}
       </div>
+
+      <ThreeWayComparisonMatrix vehicles={activeVehicles} />
 
       {/* Overlaid Multi-Vehicle Dyno Chart */}
       <div className="border border-slate-200 dark:border-slate-800 rounded-lg p-5 bg-white dark:bg-[#131822]">
