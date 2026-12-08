@@ -5,6 +5,7 @@ import {
   formatZarCents,
   type StressTermMonths,
 } from '../utils/balloonStressTester';
+import { renderAmortisationWaterfallSvg } from '../utils/amortisationWaterfallSvg';
 
 interface BalloonResidualStressTesterProps {
   vehicleLabel: string;
@@ -193,6 +194,20 @@ export function BalloonResidualStressTester({
             {formatZarCents(stress.rateShockMonthlyDeltaCents)} / mo
           </div>
         </div>
+      </div>
+
+      <div className="mb-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 p-3 overflow-x-auto">
+        <div
+          className="min-w-[480px]"
+          dangerouslySetInnerHTML={{
+            __html: renderAmortisationWaterfallSvg({
+              vehicleLabel,
+              termMonths,
+              stress,
+              theme: 'light',
+            }),
+          }}
+        />
       </div>
 
       <div className={`rounded-xl border p-3.5 text-xs flex items-start gap-2.5 ${shockStyles}`}>
