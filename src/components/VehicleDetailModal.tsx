@@ -698,10 +698,14 @@ export function VehicleDetailModal({
 
   return (
     <div
+      data-testid="vehicle-detail-modal"
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/80 p-0 sm:p-6 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="vehicle-detail-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
       <div className="w-full max-w-[1120px] h-[100dvh] sm:h-auto sm:max-h-[92vh] flex flex-col bg-white dark:bg-[#131822] border-0 sm:border border-slate-200 dark:border-slate-800 rounded-none sm:rounded-xl shadow-2xl overflow-hidden">
         {/* Modal Top Header (hidden on print where .print-only-header takes over) */}

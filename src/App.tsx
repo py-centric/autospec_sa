@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SA_VEHICLES } from './data/saVehicles';
-import { DriverOnboardingProfile, OwnedGarageCar, VehicleListing } from './types/vehicle';
+import { DriverOnboardingProfile, OwnedGarageCar, VehicleListing, ViewPersona } from './types/vehicle';
+import {
+  DEFAULT_UNIT_SYSTEM,
+  UnitSystemConfig,
+} from './data/saChassisAndDrivabilitySpecs';
 import {
   DEFAULT_FILTERS,
   DEFAULT_ONBOARDING_PROFILE,
@@ -21,7 +25,7 @@ import {
 } from './components/enterprise/EnterpriseShellHeader';
 import { EnterpriseOnboardingBanner } from './components/enterprise/EnterpriseOnboardingBanner';
 import { CatalogWorkspace } from './components/enterprise/CatalogWorkspace';
-import { VehicleSpecDrawer } from './components/enterprise/VehicleSpecDrawer';
+import { VehicleDetailModal } from './components/VehicleDetailModal';
 import { CompareTcoWorkspace } from './components/enterprise/CompareTcoWorkspace';
 import { ValuationWorkspace } from './components/enterprise/ValuationWorkspace';
 import { GarageExportWorkspace } from './components/enterprise/GarageExportWorkspace';
@@ -136,6 +140,8 @@ export default function App() {
     safeReadJson<DriverOnboardingProfile>(STORAGE_KEYS.onboarding, DEFAULT_ONBOARDING_PROFILE)
   );
   const [showOnboarding, setShowOnboarding] = useState<boolean>(false);
+  const [viewPersona, setViewPersona] = useState<ViewPersona>('everyday');
+  const [unitSystem, setUnitSystem] = useState<UnitSystemConfig>(DEFAULT_UNIT_SYSTEM);
 
   const [filters, setFilters] = useState<DirectoryFilters>(DEFAULT_FILTERS);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -468,21 +474,57 @@ export default function App() {
         </div>
       </footer>
 
-      <VehicleSpecDrawer
-        vehicle={inspectVehicle}
-        onClose={() => setInspectVehicle(null)}
-        tenant={activeTenant}
-        session={activeSession}
-        isCompared={inspectVehicle ? compareIds.includes(inspectVehicle.id) : false}
-        isSaved={inspectVehicle ? savedIds.includes(inspectVehicle.id) : false}
-        onToggleCompare={handleToggleCompare}
-        onToggleSave={handleToggleSave}
-        onOpenValuation={(vehicleId, trimId) => {
-          setValuationSeed({ vehicleId, trimId });
-          setActiveSection('valuation');
-        }}
-        triggerRef={inspectTriggerRef}
-      />
+      {inspectVehicle && (
+        <VehicleDetailModal
+          vehicle={inspectVehicle}
+          allVehicles={SA_VEHICLES}
+          persona={viewPersona}
+          onPersonaChange={setViewPersona}
+          unitSystem={unitSystem}
+          onUnitSystemChange={setUnitSystem}
+          profile={onboardingProfile}
+          isSaved={savedIds.includes(inspectVehicle.id)}
+          isOwnedInMyGarage={ownedCars.some((c) => c.vehicleId === inspectVehicle.id)}
+          onToggleSave={handleToggleSave}
+          onAddToMyGarage={(v) => {
+            setOwnedCars((prev) =>
+              prev.some((c) => c.vehicleId === v.id)
+                ? prev
+                : [
+                    ...prev,
+                    {
+                      id: `own-${v.id}-${Date.now()}`,
+                      vehicleId: v.id,
+                      trimId: v.trims[0]?.id,
+                      nickname: `${v.year} ${v.brand} ${v.model}`,
+                      modelYear: v.year,
+                      purchasePriceZar: v.basePriceZar,
+                      currentMileageKm: 0,
+                      condition: 'excellent',
+                      serviceHistory: 'full-agent',
+                      willingnessToSell: 'not-for-sale',
+                      addedAtIso: new Date().toISOString(),
+                    },
+                  ]
+            );
+          }}
+          onClose={() => {
+            setInspectVehicle(null);
+            inspectTriggerRef.current?.focus();
+          }}
+          onOpenResale={(v) => {
+            setInspectVehicle(null);
+            setValuationSeed({ vehicleId: v.id, trimId: v.trims[0]?.id });
+            setActiveSection('valuation');
+          }}
+          onOpenFinance={(v) => {
+            setInspectVehicle(null);
+            setCompareIds((prev) => (prev.includes(v.id) ? prev : [...prev.slice(0, 2), v.id]));
+            setActiveSection('compare');
+          }}
+          onSelectVehicle={(v) => setInspectVehicle(v)}
+        />
+      )}
 
       <KeyboardShortcutsModal
         open={shortcutsOpen}

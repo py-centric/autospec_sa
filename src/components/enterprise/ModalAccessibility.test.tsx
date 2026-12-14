@@ -383,3 +383,60 @@ test('CatalogWorkspace gives unique accessible names to card CTAs', () => {
     'Save buttons must have unique accessible names'
   );
 });
+
+test('CatalogWorkspace opens inspection modal on card click/Enter and stops propagation on CTA buttons', () => {
+  const vehicles = [
+    MINIMAL_VEHICLE({ id: 'vehicle-click-1', brand: 'Toyota', model: 'Hilux', year: 2026 }),
+  ];
+  const inspectedIds: string[] = [];
+  const comparedClicks: string[] = [];
+  const savedClicks: string[] = [];
+  const inspectTriggerRef = { current: null } as { current: HTMLElement | null };
+  const testFilters = {
+    query: '',
+    brand: 'all',
+    bodyStyle: 'all',
+    powertrainFilter: 'all',
+    maxPriceZar: null,
+    sortBy: 'featured',
+  } as unknown as DirectoryFilters;
+
+  render(
+    <CatalogWorkspace
+      vehicles={vehicles as unknown as VehicleListing[]}
+      allVehicles={vehicles as unknown as VehicleListing[]}
+      filters={testFilters}
+      onChangeFilters={() => undefined}
+      onResetFilters={() => undefined}
+      compareIds={[]}
+      savedIds={[]}
+      onToggleCompare={(id) => comparedClicks.push(id)}
+      onToggleSave={(id) => savedClicks.push(id)}
+      onInspectVehicle={(v) => inspectedIds.push(v.id)}
+      tenant={MINIMAL_TENANT}
+      searchInputRef={null as unknown as { current: HTMLInputElement | null }}
+      inspectTriggerRef={inspectTriggerRef}
+      isLoading={false}
+      onTriggerProfileSetup={() => undefined}
+    />
+  );
+
+  const card = screen.getByTestId('vehicle-card-vehicle-click-1');
+  const compareBtn = screen.getByTestId('compare-toggle-vehicle-click-1');
+  const saveBtn = screen.getByTestId('save-toggle-vehicle-click-1');
+
+  // Compare and Save clicks must NOT bubble up to open the vehicle modal
+  fireEvent.click(compareBtn);
+  fireEvent.click(saveBtn);
+  assert.deepEqual(comparedClicks, ['vehicle-click-1']);
+  assert.deepEqual(savedClicks, ['vehicle-click-1']);
+  assert.equal(inspectedIds.length, 0);
+
+  // Clicking the card itself opens the inspection modal
+  fireEvent.click(card);
+  assert.deepEqual(inspectedIds, ['vehicle-click-1']);
+
+  // Keyboard Enter on card opens the inspection modal
+  fireEvent.keyDown(card, { key: 'Enter' });
+  assert.deepEqual(inspectedIds, ['vehicle-click-1', 'vehicle-click-1']);
+});

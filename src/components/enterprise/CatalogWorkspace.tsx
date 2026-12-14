@@ -418,7 +418,19 @@ export function CatalogWorkspace({
               <article
                 key={vehicle.id}
                 data-testid={`vehicle-card-${vehicle.id}`}
-                className="rounded-lg border border-[#E2DFEE] dark:border-[#1F2937] bg-white dark:bg-[#111827] hover:border-[#7C3AED]/60 overflow-hidden flex flex-col transition-colors"
+                tabIndex={0}
+                onClick={(e) => {
+                  inspectTriggerRef.current = e.currentTarget as HTMLElement;
+                  onInspectVehicle(vehicle);
+                }}
+                onKeyDown={(e) => {
+                  if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    inspectTriggerRef.current = e.currentTarget as HTMLElement;
+                    onInspectVehicle(vehicle);
+                  }
+                }}
+                className="rounded-lg border border-[#E2DFEE] dark:border-[#1F2937] bg-white dark:bg-[#111827] hover:border-[#7C3AED]/60 hover:shadow-md overflow-hidden flex flex-col cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED]"
               >
                 <div className="relative h-44 bg-slate-900 overflow-hidden">
                   <img
@@ -505,7 +517,10 @@ export function CatalogWorkspace({
                             ? `Remove ${vehicle.year} ${vehicle.brand} ${vehicle.model} from comparison`
                             : `Compare ${vehicle.year} ${vehicle.brand} ${vehicle.model}`
                         }
-                        onClick={() => onToggleCompare(vehicle.id)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleCompare(vehicle.id);
+                        }}
                         className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-semibold border cursor-pointer transition-colors ${
                           isCompared
                             ? 'bg-[#5B21B6] text-white border-[#5B21B6]'
@@ -523,7 +538,10 @@ export function CatalogWorkspace({
                             ? `Remove ${vehicle.year} ${vehicle.brand} ${vehicle.model} from shortlist`
                             : `Add ${vehicle.year} ${vehicle.brand} ${vehicle.model} to shortlist`
                         }
-                        onClick={() => onToggleSave(vehicle.id)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleSave(vehicle.id);
+                        }}
                         className={`p-1.5 rounded border cursor-pointer transition-colors ${
                           isSaved
                             ? 'bg-emerald-700 text-white border-emerald-700'
@@ -543,6 +561,7 @@ export function CatalogWorkspace({
                       data-testid={`inspect-btn-${vehicle.id}`}
                       aria-label={`Inspect ${vehicle.year} ${vehicle.brand} ${vehicle.model} specification`}
                       onClick={(e) => {
+                        e.stopPropagation();
                         inspectTriggerRef.current = e.currentTarget as HTMLElement;
                         onInspectVehicle(vehicle);
                       }}
