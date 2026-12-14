@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import {
   Building2,
   Calculator,
@@ -65,6 +66,23 @@ export function EnterpriseShellHeader({
   onOpenShortcuts,
   shortcutsTriggerRef,
 }: EnterpriseShellHeaderProps) {
+  const [calmMode, setCalmMode] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('pycentric_calm_mode') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.calm = calmMode ? 'true' : 'false';
+    try {
+      window.localStorage.setItem('pycentric_calm_mode', String(calmMode));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [calmMode]);
+
   return (
     <header className="sticky top-0 z-40 border-b border-[#E2DFEE] dark:border-[#1F2937] bg-white/95 dark:bg-[#0B0F19]/95 backdrop-blur-sm">
       {/* Row 1: Dealer/Fleet Tenant Switcher + Buyer/Dealer Session Bar */}
@@ -229,6 +247,22 @@ export function EnterpriseShellHeader({
               <option value="contrast">High-Contrast AAA</option>
             </select>
           </div>
+
+          <button
+            type="button"
+            data-testid="calm-mode-toggle"
+            aria-pressed={calmMode}
+            onClick={() => setCalmMode((prev) => !prev)}
+            aria-label="Toggle Calm Mode"
+            title="Calm Mode (reduce motion & visual contrast)"
+            className={`min-h-[34px] px-2.5 inline-flex items-center justify-center rounded-md border text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${
+              calmMode
+                ? 'border-[#7C3AED] bg-[#7C3AED]/15 text-[#5B21B6] dark:text-[#C4B5FD]'
+                : 'border-[#E2DFEE] dark:border-[#273247] bg-[#F8F7FC] dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-[#F1EFF8] dark:hover:bg-[#161F30]'
+            }`}
+          >
+            {calmMode ? 'Calm: On' : 'Calm'}
+          </button>
 
           <button
             ref={shortcutsTriggerRef as unknown as React.Ref<HTMLButtonElement>}
