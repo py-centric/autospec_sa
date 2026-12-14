@@ -119,6 +119,8 @@ export function BlogSectionView({
           <figure className="rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950">
             <div className="aspect-[16/9] max-h-[440px] w-full overflow-hidden">
               <img
+                loading="lazy"
+                decoding="async"
                 src={activePost.coverImageUrl}
                 alt={activePost.title}
                 className="w-full h-full object-cover"
@@ -292,6 +294,8 @@ export function BlogSectionView({
             <section className="grid grid-cols-1 lg:grid-cols-12 bg-white dark:bg-[#131822] border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
               <div className="lg:col-span-6 aspect-[16/9] lg:aspect-auto lg:min-h-[300px] bg-slate-900 overflow-hidden">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={leadPost.coverImageUrl}
                   alt={leadPost.title}
                   className="w-full h-full object-cover"
@@ -340,6 +344,8 @@ export function BlogSectionView({
               >
                 <div className="aspect-[16/9] w-full bg-slate-900 overflow-hidden">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={post.coverImageUrl}
                     alt={post.title}
                     className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"

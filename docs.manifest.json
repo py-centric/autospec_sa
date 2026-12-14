@@ -1,0 +1,49 @@
+{
+  "$schema": "https://pycentric.net/schemas/docs-manifest-v1.json",
+  "schemaVersion": "1.0",
+  "project": {
+    "id": "autospec-sa",
+    "name": "AutoSpec SA",
+    "version": "1.2.0",
+    "layer": "L3",
+    "engagementTier": "internal",
+    "licensePosture": "proprietary-commercial",
+    "license": "LicenseRef-PyCentric-Proprietary",
+    "sensitivity": "internal",
+    "description": "South African vehicle specification directory, VIN decoder, and ZAR TCO calculator.",
+    "repository": "https://github.com/pycentric/autospec-sa"
+  },
+  "entrypoints": {
+    "overview": "README.md",
+    "documentation": "docs",
+    "architecture": ".pc_sitemap/arch-ir.json",
+    "architectureReceipt": ".pc_sitemap/arch.arch-receipt.json",
+    "api": "specs/openapi.yaml"
+  },
+  "sources": [
+    {
+      "id": "docs",
+      "kind": "markdown",
+      "path": "docs",
+      "glob": "**/*.md",
+      "sensitivity": "internal"
+    },
+    {
+      "id": "openapi",
+      "kind": "openapi",
+      "path": "specs/openapi.yaml",
+      "sensitivity": "internal"
+    },
+    {
+      "id": "architecture-ir",
+      "kind": "pc-sitemap-arch-ir",
+      "path": ".pc_sitemap/arch-ir.json",
+      "sensitivity": "internal"
+    }
+  ],
+  "links": {
+    "docuverse": "http://127.0.0.1:3102",
+    "ossRadar": "http://127.0.0.1:3103",
+    "pcSitemap": "http://127.0.0.1:43475"
+  }
+}

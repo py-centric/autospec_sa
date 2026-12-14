@@ -237,6 +237,8 @@ export function VehiclePdfReportSheet({
       >
         <div className="print-hero-image-frame aspect-[16/7] w-full bg-slate-100 overflow-hidden">
           <img
+            loading="lazy"
+            decoding="async"
             src={vehicle.imageUrl}
             alt={`${vehicle.year} ${vehicle.brand} ${vehicle.model} ${effectiveTrim?.name ?? ''}`.trim()}
             referrerPolicy="no-referrer"

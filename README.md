@@ -19,6 +19,12 @@ bun test
 bun run build
 ```
 
+End-to-end HTTP suite (builds, serves on a random port, runs Tea, tears down):
+
+```bash
+task test:e2e
+```
+
 Production static PWA outputs to `dist-afrihost/` with `public/.htaccess` ready for Afrihost shared hosting.
 
 ### Flutter Mobile Starter
@@ -28,6 +34,11 @@ cd mobile
 flutter pub get
 flutter test
 ```
+
+## License
+
+This project is licensed under the GNU Affero General Public License v3.0 only
+(AGPL-3.0-only). See `LICENSE` for the full license text.
 
 ## Governance
 

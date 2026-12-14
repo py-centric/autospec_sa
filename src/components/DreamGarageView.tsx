@@ -398,6 +398,8 @@ export function DreamGarageView({
                       >
                         <div className="sm:w-44 h-40 sm:h-auto shrink-0 bg-slate-900 relative">
                           <img
+                            loading="lazy"
+                            decoding="async"
                             src={v.imageUrl}
                             alt={`${v.brand} ${v.model}`}
                             referrerPolicy="no-referrer"

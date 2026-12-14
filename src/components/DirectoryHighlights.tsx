@@ -177,6 +177,8 @@ export function TrendingVehiclesCarousel({
             >
               <div className="relative aspect-[16/9] bg-slate-100 dark:bg-[#0E121A] border-b border-slate-200 dark:border-slate-800 overflow-hidden">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={vehicle.imageUrl}
                   alt={`${vehicle.brand} ${vehicle.model}`}
                   referrerPolicy="no-referrer"
@@ -317,6 +319,8 @@ export function NewVehiclesSection({
               <div className="flex items-start gap-3">
                 <div className="w-20 h-16 rounded-md overflow-hidden border border-slate-200 dark:border-slate-800 shrink-0 bg-slate-100 dark:bg-[#131822]">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={vehicle.imageUrl}
                     alt={`${vehicle.brand} ${vehicle.model}`}
                     referrerPolicy="no-referrer"
@@ -431,6 +435,8 @@ export function UpcomingLaunchesSection({
               <div>
                 <div className="relative aspect-[16/9] bg-slate-100 dark:bg-[#0B0E14] border-b border-slate-200 dark:border-slate-800 overflow-hidden">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={launch.imageUrl}
                     alt={`${launch.brand} ${launch.model}`}
                     referrerPolicy="no-referrer"

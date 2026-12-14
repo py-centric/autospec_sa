@@ -53,7 +53,29 @@ export function buildPageviewPayload(
   };
 }
 
+// Must stay in sync with the `popia` key in src/App.tsx STORAGE_KEYS.
+export const POPIA_PREFERENCES_STORAGE_KEY = 'autospec-popia-prefs-v2';
+
+// POPIA gate: honour the operator's cookieless telemetry preference before any
+// beacon leaves the browser. Defaults to true so behaviour is unchanged when no
+// preferences have been recorded yet, matching DEFAULT_POPIA in src/App.tsx.
+export function isCookielessTelemetryConsented(): boolean {
+  if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') {
+    return false;
+  }
+  try {
+    const raw = window.localStorage.getItem(POPIA_PREFERENCES_STORAGE_KEY);
+    if (!raw) return true;
+    const parsed = JSON.parse(raw) as { cookielessTelemetryEnabled?: unknown } | null;
+    if (parsed === null || typeof parsed !== 'object') return true;
+    return parsed.cookielessTelemetryEnabled !== false;
+  } catch {
+    return true;
+  }
+}
+
 export function trackCookielessEvent(websiteId: string, eventName = 'pageview'): boolean {
+  if (!isCookielessTelemetryConsented()) return false;
   const endpoint = resolveAnalyticsEndpoint();
   if (!endpoint) return false;
   const payload = buildPageviewPayload(websiteId, eventName);

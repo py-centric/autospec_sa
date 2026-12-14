@@ -1,3 +1,4 @@
+import { SERVER_API_ENABLED, SERVER_API_UNAVAILABLE_MESSAGE } from '../config/runtime';
 import {
   HistoricalWeatherCondition,
   TrackSurfaceCondition,
@@ -155,6 +156,9 @@ export function parseOpenMeteoNurbPayload(
 export async function fetchNurburgringWeatherForDate(
   dateIso: string
 ): Promise<NurburgringHistoricalWeatherResult> {
+  if (!SERVER_API_ENABLED) {
+    throw new Error(SERVER_API_UNAVAILABLE_MESSAGE);
+  }
   const res = await fetch(
     `/api/nurburgring/weather?date=${encodeURIComponent(dateIso)}`
   );

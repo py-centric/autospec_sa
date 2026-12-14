@@ -159,6 +159,8 @@ export function CalmQuickScrollFeed({
                 {/* Left Visual Hero Column (5 cols) */}
                 <div className="lg:col-span-5 relative min-h-[240px] bg-slate-900 flex flex-col justify-between p-4 text-white">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={vehicle.imageUrl}
                     alt={`${vehicle.year} ${vehicle.brand} ${vehicle.model}`}
                     referrerPolicy="no-referrer"

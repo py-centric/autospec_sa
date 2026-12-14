@@ -1177,6 +1177,8 @@ export function VehicleDetailModal({
               <div className="rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
                 <div className="relative aspect-[16/9] max-h-[360px] w-full">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={activeGalleryImage.url}
                     alt={`${vehicle.brand} ${vehicle.model} - ${activeGalleryImage.title}`}
                     referrerPolicy="no-referrer"
@@ -1215,6 +1217,8 @@ export function VehicleDetailModal({
                     >
                       <div className="relative aspect-[16/10] w-full bg-slate-100 dark:bg-[#0B0E14] overflow-hidden">
                         <img
+                          loading="lazy"
+                          decoding="async"
                           src={img.url}
                           alt={img.title}
                           referrerPolicy="no-referrer"
@@ -1249,6 +1253,8 @@ export function VehicleDetailModal({
             {!galleryViewOpen && (
               <div className="lg:col-span-5 relative aspect-[4/3] lg:aspect-auto lg:h-[210px] rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#0E121A] group">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={activeGalleryImage?.url ?? vehicle.imageUrl}
                   alt={`${vehicle.brand} ${vehicle.model}`}
                   referrerPolicy="no-referrer"

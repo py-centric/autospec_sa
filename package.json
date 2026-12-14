@@ -9,7 +9,9 @@
     "preview": "vite preview --outDir dist-afrihost",
     "clean": "rm -rf dist dist-afrihost",
     "lint": "tsc --noEmit",
-    "test": "bun test"
+    "test": "bun test",
+    "test:coverage": "bun test --coverage",
+    "check:budget": "bun scripts/check-bundle-budget.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
@@ -25,13 +27,18 @@
     "vite": "^8.3.0"
   },
   "devDependencies": {
+    "@happy-dom/global-registrator": "^21.0.4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.25.0",
+    "happy-dom": "^21.0.4",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2"
   },
-  "license": "UNLICENSED"
+  "license": "AGPL-3.0-only"
 }

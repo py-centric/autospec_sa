@@ -1,0 +1,42 @@
+# Test: AutoSpec SA GA End-to-End Enterprise Suite
+# Verifies live production preview (dist-afrihost) HTML, Royal Violet theme token, PWA assets, and local vehicle photography.
+
+## Step 1: Root Enterprise Portal HTML
+GET http://${AUTOSPEC_HOST:127.0.0.1}:${AUTOSPEC_PORT:4173}/
+---
+Assert status is 200
+Assert response contains "AutoSpec SA - Enterprise Automotive Intelligence"
+Assert response contains "#5B21B6"
+
+## Step 2: PWA Web Manifest
+GET http://${AUTOSPEC_HOST:127.0.0.1}:${AUTOSPEC_PORT:4173}/manifest.webmanifest
+---
+Assert status is 200
+Assert response contains "AutoSpec"
+
+## Step 3: Offline Service Worker
+GET http://${AUTOSPEC_HOST:127.0.0.1}:${AUTOSPEC_PORT:4173}/sw.js
+---
+Assert status is 200
+
+## Step 4: Brand Vector Icon
+GET http://${AUTOSPEC_HOST:127.0.0.1}:${AUTOSPEC_PORT:4173}/icon.svg
+---
+Assert status is 200
+
+## Step 5: Verified Local Automotive Photography Asset
+GET http://${AUTOSPEC_HOST:127.0.0.1}:${AUTOSPEC_PORT:4173}/src/assets/images/bakkie_double_cab_sa_1796462145216.jpg
+---
+Assert status is 200
+
+## Step 6: SPA Deep Link Falls Back To The Shell
+GET http://${AUTOSPEC_HOST:127.0.0.1}:${AUTOSPEC_PORT:4173}/catalog/toyota-hilux-sa
+---
+Assert status is 200
+Assert response contains "AutoSpec SA - Enterprise Automotive Intelligence"
+
+## Step 7: Service Worker Is Stamped For This Build
+GET http://${AUTOSPEC_HOST:127.0.0.1}:${AUTOSPEC_PORT:4173}/sw.js
+---
+Assert status is 200
+Assert response contains "autospec-shell-"

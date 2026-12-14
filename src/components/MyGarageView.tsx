@@ -547,6 +547,8 @@ export function MyGarageView({
                   {/* Image & Core Identity */}
                   <div className="lg:col-span-4 relative min-h-[200px] bg-slate-100 dark:bg-[#0E121A]">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={vehicle.imageUrl}
                       alt={`${owned.modelYear} ${vehicle.brand} ${vehicle.model}`}
                       referrerPolicy="no-referrer"

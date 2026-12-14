@@ -1,0 +1,12 @@
+[http://127.0.0.1:4173/] PASS ✓ (0.00s)
+[http://127.0.0.1:4173/manifest.webmanifest] PASS ✓ (0.00s)
+[http://127.0.0.1:4173/sw.js] PASS ✓ (0.00s)
+[http://127.0.0.1:4173/icon.svg] PASS ✓ (0.00s)
+[http://127.0.0.1:4173/src/assets/images/bakkie_double_cab_sa_1796462145216.jpg] PASS ✓ (0.01s)
+[PASS] http://127.0.0.1:4173/ (status=Some(200))
+[PASS] http://127.0.0.1:4173/manifest.webmanifest (status=Some(200))
+[PASS] http://127.0.0.1:4173/sw.js (status=Some(200))
+[PASS] http://127.0.0.1:4173/icon.svg (status=Some(200))
+[PASS] http://127.0.0.1:4173/src/assets/images/bakkie_double_cab_sa_1796462145216.jpg (status=Some(200))
+
+=== PASSED === 5 passed, 0 failed in 0.01s

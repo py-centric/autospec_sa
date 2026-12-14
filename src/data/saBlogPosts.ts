@@ -1,8 +1,8 @@
-const blogNurbImg = '/src/assets/images/blog_nurb_telemetry_1796511007044.jpg';
-const blogOctaneImg = '/src/assets/images/blog_highveld_octane_1796511006395.jpg';
-const blogTyreBrakingImg = '/src/assets/images/blog_tyre_braking_test_1796511009380.jpg';
-const blogBakkieImg = '/src/assets/images/bakkie_double_cab_sa_1796462145216.jpg';
-const blogEvImg = '/src/assets/images/ev_crossover_sa_1796464722560.jpg';
+const blogNurbImg = './src/assets/images/blog_nurb_telemetry_1796511007044.jpg';
+const blogOctaneImg = './src/assets/images/blog_highveld_octane_1796511006395.jpg';
+const blogTyreBrakingImg = './src/assets/images/blog_tyre_braking_test_1796511009380.jpg';
+const blogBakkieImg = './src/assets/images/bakkie_double_cab_sa_1796462145216.jpg';
+const blogEvImg = './src/assets/images/ev_crossover_sa_1796464722560.jpg';
 
 export type BlogCategory =
   | 'All'

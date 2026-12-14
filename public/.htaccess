@@ -1,18 +1,69 @@
-# PyCentric static deployment - Afrihost shared hosting
-# SPA fallback, immutable asset caching, and strict security headers.
+# AutoSpec SA - static bundle configuration for Afrihost shared hosting
+# Apache 2.4 and LiteSpeed compatible.
+#
+# Deployment checklist (do these in order, before the first upload):
+#   1. Point the domain at this document root and issue the Let's Encrypt certificate.
+#   2. Force HTTPS once the certificate is active (uncomment the redirect block below).
+#   3. Upload the CONTENTS of dist-afrihost/ into public_html, including this dotfile.
+#      Enable "show hidden files" in the FTP client or File Manager or this file is skipped silently.
+#   4. Verify from a terminal:
+#        curl -I https://yourdomain.co.za/                 # expect 200 and the CSP header
+#        curl -I https://yourdomain.co.za/sw.js            # expect Cache-Control: no-store
+#        curl -I https://yourdomain.co.za/manifest.webmanifest  # expect application/manifest+json
+#        curl -I https://yourdomain.co.za/deep/link        # expect 200 (SPA fallback)
+#
+# If the site returns 500 after upload, the account is restricting AllowOverride.
+# Comment out the Options line below first, then retest.
 
-Options -Indexes
+# Directory listing protection. Guarded because Options is the directive most often
+# blocked by shared hosting AllowOverride policies.
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
 DirectoryIndex index.html
+AddDefaultCharset UTF-8
+
+# Shared Apache installations frequently ship a mime.types older than Apache 2.4.24,
+# in which case .webmanifest is served as text/plain and the PWA becomes non-installable.
+AddType application/manifest+json .webmanifest
+AddType font/woff2 .woff2
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase ./
 
+  # Force HTTPS. Enable only after the certificate is issued, or the site will
+  # redirect-loop on plain HTTP.
+  # RewriteCond %{HTTPS} !=on
+  # RewriteCond %{HTTP_HOST} !^localhost [NC]
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Optional canonical host. Uncomment exactly one of the two blocks to collapse
+  # apex and www into a single origin. Two origins means two service worker
+  # registrations and two separate caches.
+  # RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  # RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # Serve real files and directories untouched.
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
+  # Everything else falls through to the SPA shell. Query strings are preserved.
   RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE application/xml application/manifest+json
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css
+  AddOutputFilterByType BROTLI_COMPRESS application/javascript application/json
+  AddOutputFilterByType BROTLI_COMPRESS image/svg+xml application/manifest+json
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -22,13 +73,28 @@ DirectoryIndex index.html
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
   Header always set Cross-Origin-Resource-Policy "same-origin"
-  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
 
-  <FilesMatch "\.(js|css|woff2?|ttf|otf|svg|png|jpg|jpeg|webp|avif)$">
+  # Hashed build output never changes under a given filename.
+  <FilesMatch "\.(js|css|woff2?|ttf|otf)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
-  <FilesMatch "\.(html|json|xml|txt)$">
+  # Images are NOT content-hashed, so a shorter window is used. Replacing a
+  # photograph reaches returning visitors within a week instead of a year.
+  <FilesMatch "\.(svg|png|jpg|jpeg|webp|avif|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  <FilesMatch "\.(html|json|xml|txt|webmanifest)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+
+  # Must come last: overrides the immutable .js rule above for the worker script.
+  # Without this, browsers and intermediaries may refuse to re-check the worker.
+  <Files "sw.js">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </Files>
 </IfModule>

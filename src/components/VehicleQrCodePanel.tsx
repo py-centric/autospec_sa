@@ -155,6 +155,8 @@ export function VehicleQrCodePanel({
               </div>
             ) : qrDataUrl ? (
               <img
+                loading="lazy"
+                decoding="async"
                 src={qrDataUrl}
                 alt={`QR code linking to ${vehicle.year} ${vehicle.brand} ${vehicle.model} specifications`}
                 data-testid="vehicle-qr-code-image"

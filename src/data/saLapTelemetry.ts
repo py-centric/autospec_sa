@@ -1,3 +1,4 @@
+import { SERVER_API_ENABLED, SERVER_API_UNAVAILABLE_MESSAGE } from '../config/runtime';
 import {
   NurburgringHistoricalLap,
   classifyTyreCategoryFromCompound,
@@ -271,6 +272,9 @@ export async function fetchLapTelemetryFromApi(
   vehicleId: string,
   lapId: string
 ): Promise<LapTelemetryPayload> {
+  if (!SERVER_API_ENABLED) {
+    throw new Error(SERVER_API_UNAVAILABLE_MESSAGE);
+  }
   const res = await fetch(
     `/api/nurburgring/lap-telemetry?vehicleId=${encodeURIComponent(
       vehicleId

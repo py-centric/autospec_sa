@@ -21,6 +21,8 @@ AutoSpec SA is a zero-CDN, sovereign South African vehicle specification directo
 
 - `task lint` - TypeScript `tsc --noEmit` + `flutter analyze`
 - `task test` - `bun test` + `flutter test`
+- `task test:coverage` - `bun test --coverage`
+- `task test:e2e` - Tea suite against a freshly built preview server on a random port
 - `task build` - Vite production build to `dist-afrihost/`
 - `task audit` - `pc audit --json` + `gitleaks`
 - `task package:afrihost` - Full verification + Afrihost static bundle

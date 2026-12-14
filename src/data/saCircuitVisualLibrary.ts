@@ -339,7 +339,7 @@ export const SA_CIRCUIT_VISUAL_LIBRARY: CircuitVisualReference[] = [
     highestElevationM: 341,
     elevationDeltaM: 53,
     maxGradientPct: 12.0,
-    schematicImageUrl: '/src/assets/images/road_america_schematic_1796512953742.jpg',
+    schematicImageUrl: './src/assets/images/road_america_schematic_1796512953742.jpg',
     architecturalSummary:
       'Ultra-fast 6.515 km natural-terrain road course through the Kettle Moraine glacial hills, combining three long full-throttle straights with heavy downhill braking zones and the flat-out Carousel & Kink.',
     surfaceAndElevationNote:
@@ -416,7 +416,7 @@ export const SA_CIRCUIT_VISUAL_LIBRARY: CircuitVisualReference[] = [
     highestElevationM: 870,
     elevationDeltaM: 174,
     maxGradientPct: 16.0,
-    schematicImageUrl: '/src/assets/images/bathurst_schematic_1796512955507.jpg',
+    schematicImageUrl: './src/assets/images/bathurst_schematic_1796512955507.jpg',
     architecturalSummary:
       'Legendary 6.213 km mountain sanctuary featuring a brutal 174 m vertical climb up Mountain Straight, Concrete-lined blind crests across Skyline, The Esses, and The Dipper, followed by a 295+ km/h plunge down Conrod Straight.',
     surfaceAndElevationNote:
@@ -492,7 +492,7 @@ export const SA_CIRCUIT_VISUAL_LIBRARY: CircuitVisualReference[] = [
     highestElevationM: 145,
     elevationDeltaM: 36,
     maxGradientPct: 11.2,
-    schematicImageUrl: '/src/assets/images/brands_hatch_schematic_1796512956787.jpg',
+    schematicImageUrl: './src/assets/images/brands_hatch_schematic_1796512956787.jpg',
     architecturalSummary:
       'Classic British natural amphitheatre and woodland GP loop famous for the blind off-camber plunge through Paddock Hill Bend and fast 4th/5th-gear single-line corners through Hawthorn, Westfield, and Dingle Dell.',
     surfaceAndElevationNote:
@@ -568,7 +568,7 @@ export const SA_CIRCUIT_VISUAL_LIBRARY: CircuitVisualReference[] = [
     highestElevationM: 1526,
     elevationDeltaM: 44,
     maxGradientPct: 9.4,
-    schematicImageUrl: '/src/assets/images/kyalami_schematic_1796512957694.jpg',
+    schematicImageUrl: './src/assets/images/kyalami_schematic_1796512957694.jpg',
     architecturalSummary:
       'South Africa’s flagship FIA Grade 2 circuit at ~1,500 m Highveld altitude. Combines a 265+ km/h downhill plunge into Crowthorne with technical climbing through Barbecue, Sunset, Clubhouse, The Esses, and the blind downhill Mine Shaft.',
     surfaceAndElevationNote:
@@ -643,7 +643,7 @@ export const SA_CIRCUIT_VISUAL_LIBRARY: CircuitVisualReference[] = [
     highestElevationM: 1456,
     elevationDeltaM: 28,
     maxGradientPct: 8.5,
-    schematicImageUrl: '/src/assets/images/zwartkops_schematic_1796512957903.jpg',
+    schematicImageUrl: './src/assets/images/zwartkops_schematic_1796512957903.jpg',
     architecturalSummary:
       'Gauteng’s premier 2.400 km club and CAR Magazine / SpeedWeek handling circuit in Centurion. Features rapid elevation drops from the Turn 5 Tabletop down into Turn 6 and relentless heavy braking into Hairpins T2, T5, and T8.',
     surfaceAndElevationNote:

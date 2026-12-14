@@ -221,6 +221,8 @@ export function VehicleQuickViewModal({
               <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-slate-100 dark:bg-[#0E121A] border border-slate-200 dark:border-slate-800">
                 {!imgError ? (
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={vehicle.imageUrl}
                     alt={`${vehicle.year} ${vehicle.brand} ${vehicle.model}`}
                     referrerPolicy="no-referrer"

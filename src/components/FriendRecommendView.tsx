@@ -427,6 +427,8 @@ export function FriendRecommendView({
                 <div>
                   <div className="relative h-40 bg-slate-900">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={v.imageUrl}
                       alt={`${v.brand} ${v.model}`}
                       referrerPolicy="no-referrer"

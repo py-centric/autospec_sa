@@ -1,0 +1,1478 @@
+{
+  "status": "NEEDS_USER_DECISION",
+  "passed_all_gates": false,
+  "scaffold": null,
+  "lint": {
+    "valid": false,
+    "issues": [
+      "Missing mandatory statutory keyword(s) in spoken dialogue: ['recorded', 'quality', 'compliance']"
+    ],
+    "em_dash_violation_lines": [],
+    "total_turns": 1,
+    "speakers": [
+      "SPEAKER"
+    ],
+    "total_spoken_words": 41,
+    "clean_verbatim_reference": "Welcome to AutoSpec South Africa, the enterprise automotive intelligence platform. Switch dealer and fleet tenants, inspect verified trims, compare integer-cent Total Cost of Ownership with prime rate shock stress tests, estimate trade-in valuations, export spec sheets, and govern POPIA privacy controls.",
+    "statutory_keywords_check": {
+      "popia": true,
+      "recorded": false,
+      "quality": false,
+      "compliance": false
+    },
+    "missing_statutory_keywords": [
+      "recorded",
+      "quality",
+      "compliance"
+    ],
+    "wrylies_count": 0,
+    "wrylies_detected": [],
+    "unmapped_wrylies": [],
+    "south_african_lexicon_hits": [
+      "popia"
+    ],
+    "oov_words_using_g2p_scanner": {
+      "africa": "ˈæfɹɪkə",
+      "automotive": "ˌɔːɾoʊmˈoʊɾɪv",
+      "autospec": "ˌɔːɾoʊspˈɛk",
+      "cent": "sˈɛnt",
+      "compare": "kəmpˈɛɹ",
+      "controls": "kəntɹˈoʊlz",
+      "dealer": "dˈiːlɚ",
+      "enterprise": "ˈɛntɚpɹˌaɪz",
+      "estimate": "ˈɛstᵻmət",
+      "export": "ˈɛkspɔːɹt",
+      "fleet": "flˈiːt",
+      "govern": "ɡˈʌvɚn",
+      "inspect": "ɪnspˈɛkt",
+      "integer": "ˈɪntɪʤɚ",
+      "of": "ʌv",
+      "ownership": "ˈoʊnɚʃˌɪp",
+      "prime": "pɹˈaɪm",
+      "sheets": "ʃˈiːts",
+      "shock": "ʃˈɑːk",
+      "south": "sˈaʊθ",
+      "spec": "spˈɛk",
+      "stress": "stɹˈɛs",
+      "switch": "swˈɪʧ",
+      "tenants": "tˈɛnənts",
+      "total": "tˈoʊɾəl",
+      "trade": "tɹˈeɪd",
+      "trims": "tɹˈɪmz",
+      "valuations": "vˌæljuːˈeɪʃənz"
+    },
+    "suggested_custom_dictionary_stubs": {
+      "africa": "ˈæfɹɪkə",
+      "automotive": "ˌɔːɾoʊmˈoʊɾɪv",
+      "autospec": "ˌɔːɾoʊspˈɛk",
+      "cent": "sˈɛnt",
+      "compare": "kəmpˈɛɹ",
+      "controls": "kəntɹˈoʊlz",
+      "dealer": "dˈiːlɚ",
+      "enterprise": "ˈɛntɚpɹˌaɪz",
+      "estimate": "ˈɛstᵻmət",
+      "export": "ˈɛkspɔːɹt",
+      "fleet": "flˈiːt",
+      "govern": "ɡˈʌvɚn",
+      "inspect": "ɪnspˈɛkt",
+      "integer": "ˈɪntɪʤɚ",
+      "of": "ʌv",
+      "ownership": "ˈoʊnɚʃˌɪp",
+      "prime": "pɹˈaɪm",
+      "sheets": "ʃˈiːts",
+      "shock": "ʃˈɑːk",
+      "south": "sˈaʊθ",
+      "spec": "spˈɛk",
+      "stress": "stɹˈɛs",
+      "switch": "swˈɪʧ",
+      "tenants": "tˈɛnənts",
+      "total": "tˈoʊɾəl",
+      "trade": "tɹˈeɪd",
+      "trims": "tɹˈɪmz",
+      "valuations": "vˌæljuːˈeɪʃənz"
+    },
+    "turns_breakdown": [
+      {
+        "turn_index": 0,
+        "speaker": "SPEAKER",
+        "emotion": "neutral",
+        "cadence": "natural",
+        "speaking_rate": 1.0,
+        "pitch_semitones": 0.0,
+        "breath_cues": [
+          "auto:inhale"
+        ],
+        "pause_cues_ms": [],
+        "tool_cues": [],
+        "clean_text": "Welcome to AutoSpec South Africa, the enterprise automotive intelligence platform. Switch dealer and fleet tenants, inspect verified trims, compare integer-cent Total Cost of Ownership with prime rate shock stress tests, estimate trade-in valuations, export spec sheets, and govern POPIA privacy controls."
+      }
+    ]
+  },
+  "lexicon": {
+    "input_text": "Welcome to AutoSpec South Africa, the enterprise automotive intelligence platform. Switch dealer and fleet tenants, inspect verified trims, compare integer-cent Total Cost of Ownership with prime rate shock stress tests, estimate trade-in valuations, export spec sheets, and govern POPIA privacy controls.",
+    "custom_dictionary_entries_applied": {},
+    "saved_dictionary_path": null,
+    "full_phonemized_ipa": "wˈɛlkʌm tʊ ˈɔːɾoʊ spˈɛk sˈaʊθ ˈæfɹɪkə, ðɪ ˈɛntɚpɹˌaɪz ˌɔːɾoʊmˈoʊɾɪv ɪntˈɛlɪʤəns plˈætfɔːɹm. swˈɪʧ dˈiːlɚ ænd flˈiːt tˈɛnənts, ɪnspˈɛkt vˈɛɹᵻfˌaɪd tɹˈɪmz, kəmpˈɛɹ ˈɪntɪʤɚsˈɛnt tˈoʊɾəl kˈɔst ʌv ˈoʊnɚʃˌɪp wɪð pɹˈaɪm ɹˈeɪt ʃˈɑːk stɹˈɛs tˈɛsts, ˈɛstᵻmət tɹˈeɪdɪn vˌæljuːˈeɪʃənz, ˈɛkspɔːɹt spˈɛk ʃˈiːts, ænd ɡˈʌvɚn ˈpɒpiə pɹˈaɪvəsi kəntɹˈoʊlz.",
+    "kokoro_token_ids": [
+      0,
+      65,
+      156,
+      86,
+      54,
+      53,
+      138,
+      55,
+      16,
+      62,
+      135,
+      16,
+      156,
+      76,
+      158,
+      125,
+      57,
+      135,
+      16,
+      61,
+      58,
+      156,
+      86,
+      53,
+      16,
+      61,
+      156,
+      43,
+      135,
+      119,
+      16,
+      156,
+      72,
+      48,
+      123,
+      102,
+      53,
+      83,
+      3,
+      16,
+      81,
+      102,
+      16,
+      156,
+      86,
+      56,
+      62,
+      85,
+      58,
+      123,
+      157,
+      43,
+      102,
+      68,
+      16,
+      157,
+      76,
+      158,
+      125,
+      57,
+      135,
+      55,
+      156,
+      57,
+      135,
+      125,
+      102,
+      64,
+      16,
+      102,
+      56,
+      62,
+      156,
+      86,
+      54,
+      102,
+      82,
+      83,
+      56,
+      61,
+      16,
+      58,
+      54,
+      156,
+      72,
+      62,
+      48,
+      76,
+      158,
+      123,
+      55,
+      4,
+      16,
+      61,
+      65,
+      156,
+      102,
+      133,
+      16,
+      46,
+      156,
+      51,
+      158,
+      54,
+      85,
+      16,
+      72,
+      56,
+      46,
+      16,
+      48,
+      54,
+      156,
+      51,
+      158,
+      62,
+      16,
+      62,
+      156,
+      86,
+      56,
+      83,
+      56,
+      62,
+      61,
+      3,
+      16,
+      102,
+      56,
+      61,
+      58,
+      156,
+      86,
+      53,
+      62,
+      16,
+      64,
+      156,
+      86,
+      123,
+      177,
+      48,
+      157,
+      43,
+      102,
+      46,
+      16,
+      62,
+      123,
+      156,
+      102,
+      55,
+      68,
+      3,
+      16,
+      53,
+      83,
+      55,
+      58,
+      156,
+      86,
+      123,
+      16,
+      156,
+      102,
+      56,
+      62,
+      102,
+      82,
+      85,
+      61,
+      156,
+      86,
+      56,
+      62,
+      16,
+      62,
+      156,
+      57,
+      135,
+      125,
+      83,
+      54,
+      16,
+      53,
+      156,
+      76,
+      61,
+      62,
+      16,
+      138,
+      64,
+      16,
+      156,
+      57,
+      135,
+      56,
+      85,
+      131,
+      157,
+      102,
+      58,
+      16,
+      65,
+      102,
+      81,
+      16,
+      58,
+      123,
+      156,
+      43,
+      102,
+      55,
+      16,
+      123,
+      156,
+      47,
+      102,
+      62,
+      16,
+      131,
+      156,
+      69,
+      158,
+      53,
+      16,
+      61,
+      62,
+      123,
+      156,
+      86,
+      61,
+      16,
+      62,
+      156,
+      86,
+      61,
+      62,
+      61,
+      3,
+      16,
+      156,
+      86,
+      61,
+      62,
+      177,
+      55,
+      83,
+      62,
+      16,
+      62,
+      123,
+      156,
+      47,
+      102,
+      46,
+      102,
+      56,
+      16,
+      64,
+      157,
+      72,
+      54,
+      52,
+      63,
+      158,
+      156,
+      47,
+      102,
+      131,
+      83,
+      56,
+      68,
+      3,
+      16,
+      156,
+      86,
+      53,
+      61,
+      58,
+      76,
+      158,
+      123,
+      62,
+      16,
+      61,
+      58,
+      156,
+      86,
+      53,
+      16,
+      131,
+      156,
+      51,
+      158,
+      62,
+      61,
+      3,
+      16,
+      72,
+      56,
+      46,
+      16,
+      92,
+      156,
+      138,
+      64,
+      85,
+      56,
+      16,
+      58,
+      156,
+      71,
+      58,
+      51,
+      83,
+      16,
+      58,
+      123,
+      156,
+      43,
+      102,
+      64,
+      83,
+      61,
+      51,
+      16,
+      53,
+      83,
+      56,
+      62,
+      123,
+      156,
+      57,
+      135,
+      54,
+      68,
+      4,
+      0
+    ],
+    "token_count": 339,
+    "word_lookup_trace": [
+      {
+        "word": "welcome",
+        "source": "common_english_ipa",
+        "ipa": "wˈɛlkʌm",
+        "kokoro_token_ids": [
+          0,
+          65,
+          156,
+          86,
+          54,
+          53,
+          138,
+          55,
+          0
+        ]
+      },
+      {
+        "word": "to",
+        "source": "common_english_ipa",
+        "ipa": "tuː",
+        "kokoro_token_ids": [
+          0,
+          62,
+          63,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "autospec",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˌɔːɾoʊspˈɛk",
+        "kokoro_token_ids": [
+          0,
+          157,
+          76,
+          158,
+          125,
+          57,
+          135,
+          61,
+          58,
+          156,
+          86,
+          53,
+          0
+        ]
+      },
+      {
+        "word": "south",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "sˈaʊθ",
+        "kokoro_token_ids": [
+          0,
+          61,
+          156,
+          43,
+          135,
+          119,
+          0
+        ]
+      },
+      {
+        "word": "africa",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˈæfɹɪkə",
+        "kokoro_token_ids": [
+          0,
+          156,
+          72,
+          48,
+          123,
+          102,
+          53,
+          83,
+          0
+        ]
+      },
+      {
+        "word": "the",
+        "source": "common_english_ipa",
+        "ipa": "ðə",
+        "kokoro_token_ids": [
+          0,
+          81,
+          83,
+          0
+        ]
+      },
+      {
+        "word": "enterprise",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˈɛntɚpɹˌaɪz",
+        "kokoro_token_ids": [
+          0,
+          156,
+          86,
+          56,
+          62,
+          85,
+          58,
+          123,
+          157,
+          43,
+          102,
+          68,
+          0
+        ]
+      },
+      {
+        "word": "automotive",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˌɔːɾoʊmˈoʊɾɪv",
+        "kokoro_token_ids": [
+          0,
+          157,
+          76,
+          158,
+          125,
+          57,
+          135,
+          55,
+          156,
+          57,
+          135,
+          125,
+          102,
+          64,
+          0
+        ]
+      },
+      {
+        "word": "intelligence",
+        "source": "common_english_ipa",
+        "ipa": "ɪntˈɛlɪʤəns",
+        "kokoro_token_ids": [
+          0,
+          102,
+          56,
+          62,
+          156,
+          86,
+          54,
+          102,
+          82,
+          83,
+          56,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "platform",
+        "source": "common_english_ipa",
+        "ipa": "plˈætfɔːɹm",
+        "kokoro_token_ids": [
+          0,
+          58,
+          54,
+          156,
+          72,
+          62,
+          48,
+          76,
+          158,
+          123,
+          55,
+          0
+        ]
+      },
+      {
+        "word": "switch",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "swˈɪʧ",
+        "kokoro_token_ids": [
+          0,
+          61,
+          65,
+          156,
+          102,
+          133,
+          0
+        ]
+      },
+      {
+        "word": "dealer",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "dˈiːlɚ",
+        "kokoro_token_ids": [
+          0,
+          46,
+          156,
+          51,
+          158,
+          54,
+          85,
+          0
+        ]
+      },
+      {
+        "word": "and",
+        "source": "common_english_ipa",
+        "ipa": "ænd",
+        "kokoro_token_ids": [
+          0,
+          72,
+          56,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "fleet",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "flˈiːt",
+        "kokoro_token_ids": [
+          0,
+          48,
+          54,
+          156,
+          51,
+          158,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "tenants",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "tˈɛnənts",
+        "kokoro_token_ids": [
+          0,
+          62,
+          156,
+          86,
+          56,
+          83,
+          56,
+          62,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "inspect",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɪnspˈɛkt",
+        "kokoro_token_ids": [
+          0,
+          102,
+          56,
+          61,
+          58,
+          156,
+          86,
+          53,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "verified",
+        "source": "common_english_ipa",
+        "ipa": "vˈɛɹᵻfˌaɪd",
+        "kokoro_token_ids": [
+          0,
+          64,
+          156,
+          86,
+          123,
+          177,
+          48,
+          157,
+          43,
+          102,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "trims",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "tɹˈɪmz",
+        "kokoro_token_ids": [
+          0,
+          62,
+          123,
+          156,
+          102,
+          55,
+          68,
+          0
+        ]
+      },
+      {
+        "word": "compare",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "kəmpˈɛɹ",
+        "kokoro_token_ids": [
+          0,
+          53,
+          83,
+          55,
+          58,
+          156,
+          86,
+          123,
+          0
+        ]
+      },
+      {
+        "word": "integer-cent",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˈɪntɪʤɚsˈɛnt",
+        "kokoro_token_ids": [
+          0,
+          156,
+          102,
+          56,
+          62,
+          102,
+          82,
+          85,
+          61,
+          156,
+          86,
+          56,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "total",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "tˈoʊɾəl",
+        "kokoro_token_ids": [
+          0,
+          62,
+          156,
+          57,
+          135,
+          125,
+          83,
+          54,
+          0
+        ]
+      },
+      {
+        "word": "cost",
+        "source": "common_english_ipa",
+        "ipa": "kˈɔst",
+        "kokoro_token_ids": [
+          0,
+          53,
+          156,
+          76,
+          61,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "of",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ʌv",
+        "kokoro_token_ids": [
+          0,
+          138,
+          64,
+          0
+        ]
+      },
+      {
+        "word": "ownership",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˈoʊnɚʃˌɪp",
+        "kokoro_token_ids": [
+          0,
+          156,
+          57,
+          135,
+          56,
+          85,
+          131,
+          157,
+          102,
+          58,
+          0
+        ]
+      },
+      {
+        "word": "with",
+        "source": "common_english_ipa",
+        "ipa": "wɪð",
+        "kokoro_token_ids": [
+          0,
+          65,
+          102,
+          81,
+          0
+        ]
+      },
+      {
+        "word": "prime",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "pɹˈaɪm",
+        "kokoro_token_ids": [
+          0,
+          58,
+          123,
+          156,
+          43,
+          102,
+          55,
+          0
+        ]
+      },
+      {
+        "word": "rate",
+        "source": "common_english_ipa",
+        "ipa": "ɹˈeɪt",
+        "kokoro_token_ids": [
+          0,
+          123,
+          156,
+          47,
+          102,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "shock",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ʃˈɑːk",
+        "kokoro_token_ids": [
+          0,
+          131,
+          156,
+          69,
+          158,
+          53,
+          0
+        ]
+      },
+      {
+        "word": "stress",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "stɹˈɛs",
+        "kokoro_token_ids": [
+          0,
+          61,
+          62,
+          123,
+          156,
+          86,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "tests",
+        "source": "inflected_lexicon_stem",
+        "ipa": "tˈɛsts",
+        "kokoro_token_ids": [
+          0,
+          62,
+          156,
+          86,
+          61,
+          62,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "estimate",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˈɛstᵻmət",
+        "kokoro_token_ids": [
+          0,
+          156,
+          86,
+          61,
+          62,
+          177,
+          55,
+          83,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "trade-in",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "tɹˈeɪdˈɪn",
+        "kokoro_token_ids": [
+          0,
+          62,
+          123,
+          156,
+          47,
+          102,
+          46,
+          156,
+          102,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "valuations",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "vˌæljuːˈeɪʃənz",
+        "kokoro_token_ids": [
+          0,
+          64,
+          157,
+          72,
+          54,
+          52,
+          63,
+          158,
+          156,
+          47,
+          102,
+          131,
+          83,
+          56,
+          68,
+          0
+        ]
+      },
+      {
+        "word": "export",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˈɛkspɔːɹt",
+        "kokoro_token_ids": [
+          0,
+          156,
+          86,
+          53,
+          61,
+          58,
+          76,
+          158,
+          123,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "spec",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "spˈɛk",
+        "kokoro_token_ids": [
+          0,
+          61,
+          58,
+          156,
+          86,
+          53,
+          0
+        ]
+      },
+      {
+        "word": "sheets",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ʃˈiːts",
+        "kokoro_token_ids": [
+          0,
+          131,
+          156,
+          51,
+          158,
+          62,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "and",
+        "source": "common_english_ipa",
+        "ipa": "ænd",
+        "kokoro_token_ids": [
+          0,
+          72,
+          56,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "govern",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɡˈʌvɚn",
+        "kokoro_token_ids": [
+          0,
+          92,
+          156,
+          138,
+          64,
+          85,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "popia",
+        "source": "south_african_lexicon",
+        "ipa": "ˈpɒpiə",
+        "kokoro_token_ids": [
+          0,
+          58,
+          156,
+          71,
+          58,
+          51,
+          83,
+          0
+        ]
+      },
+      {
+        "word": "privacy",
+        "source": "common_english_ipa",
+        "ipa": "pɹˈaɪvəsi",
+        "kokoro_token_ids": [
+          0,
+          58,
+          123,
+          156,
+          43,
+          102,
+          64,
+          83,
+          61,
+          51,
+          0
+        ]
+      },
+      {
+        "word": "controls",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "kəntɹˈoʊlz",
+        "kokoro_token_ids": [
+          0,
+          53,
+          83,
+          56,
+          62,
+          123,
+          156,
+          57,
+          135,
+          54,
+          68,
+          0
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "status": "NEEDS_USER_DECISION",
+    "passed_all_gates": false,
+    "min_adherence_target": 85.0,
+    "auto_retry_performed": false,
+    "wav_output_path": "/home/v/Projects/L3_ventures/autospec_sa/docs/ga-evidence/walkthrough_narration.wav",
+    "synthesis": {
+      "status": "success",
+      "sample_rate_hz": 24000,
+      "duration_sec": 17.935,
+      "engine_resolved": "kokoro_onnx",
+      "turns": [
+        {
+          "turn_index": 0,
+          "speaker": "SPEAKER",
+          "voice_id": "bf_emma",
+          "emotion": "neutral",
+          "cadence": "natural",
+          "speaking_rate": 1.05,
+          "pitch_semitones": 0.0,
+          "cue_start_ms": null,
+          "wrylies": [],
+          "breath_cues": [
+            "auto:inhale"
+          ],
+          "pause_cues_ms": [],
+          "tool_cues": [],
+          "start_ms": 0,
+          "end_ms": 17935,
+          "duration_ms": 17935,
+          "clean_text": "Welcome to AutoSpec South Africa, the enterprise automotive intelligence platform. Switch dealer and fleet tenants, inspect verified trims, compare integer-cent Total Cost of Ownership with prime rate shock stress tests, estimate trade-in valuations, export spec sheets, and govern POPIA privacy controls."
+        }
+      ]
+    },
+    "subtitles": {
+      "cue_count": 5,
+      "srt_output_path": "/home/v/Projects/L3_ventures/autospec_sa/docs/ga-evidence/walkthrough_narrated.srt",
+      "vtt_output_path": "/home/v/Projects/L3_ventures/autospec_sa/docs/ga-evidence/walkthrough_narrated.vtt",
+      "broadcast_validation": {
+        "passed": true,
+        "max_observed_cps": 17.84,
+        "mean_observed_cps": 14.78,
+        "violation_count": 0
+      }
+    },
+    "stt": {
+      "status": "success",
+      "transcript": "Welcome to Autospec South Africa, the Enterprise Automotive Intelligence Platform. Switch dealer and fleet tenants inspect verified trims, compare integer sent total cost of ownership with prime rate shock stress tests, estimate trade invaluations, export spec sheets and govern poppier privacy controls.",
+      "stt_engine_resolved": "faster_whisper_small",
+      "segments": [
+        {
+          "text": "Welcome to Autospec South Africa, the Enterprise Automotive Intelligence Platform.",
+          "start_ms": 0,
+          "end_ms": 5060,
+          "confidence": 0.899
+        },
+        {
+          "text": "Switch dealer and fleet tenants inspect verified trims, compare integer sent total cost of ownership",
+          "start_ms": 5620,
+          "end_ms": 11040,
+          "confidence": 0.866
+        },
+        {
+          "text": "with prime rate shock stress tests, estimate trade invaluations, export spec sheets and",
+          "start_ms": 11040,
+          "end_ms": 16239,
+          "confidence": 0.923
+        },
+        {
+          "text": "govern poppier privacy controls.",
+          "start_ms": 16239,
+          "end_ms": 17580,
+          "confidence": 0.763
+        }
+      ]
+    },
+    "score": {
+      "adherence_score": 63.41,
+      "wer": 0.3659,
+      "cer": 0.0689,
+      "total_reference_words": 41,
+      "correct_words": 27,
+      "substitutions": 14,
+      "deletions": 0,
+      "insertions": 1,
+      "wrylies_detected": [],
+      "statutory_compliance_passed": false,
+      "statutory_findings": {
+        "popia": false
+      },
+      "alignment_diff": [
+        {
+          "type": "equal",
+          "expected": [
+            "Welcome",
+            "to"
+          ],
+          "actual": [
+            "Welcome",
+            "to"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "AutoSpec"
+          ],
+          "actual": [
+            "Autospec"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "South",
+            "Africa,",
+            "the"
+          ],
+          "actual": [
+            "South",
+            "Africa,",
+            "the"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "enterprise",
+            "automotive",
+            "intelligence",
+            "platform."
+          ],
+          "actual": [
+            "Enterprise",
+            "Automotive",
+            "Intelligence",
+            "Platform."
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "Switch",
+            "dealer",
+            "and",
+            "fleet"
+          ],
+          "actual": [
+            "Switch",
+            "dealer",
+            "and",
+            "fleet"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "tenants,"
+          ],
+          "actual": [
+            "tenants"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "inspect",
+            "verified",
+            "trims,",
+            "compare"
+          ],
+          "actual": [
+            "inspect",
+            "verified",
+            "trims,",
+            "compare"
+          ]
+        },
+        {
+          "type": "insert",
+          "expected": [],
+          "actual": [
+            "integer"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "integer-cent",
+            "Total",
+            "Cost"
+          ],
+          "actual": [
+            "sent",
+            "total",
+            "cost"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "of"
+          ],
+          "actual": [
+            "of"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "Ownership"
+          ],
+          "actual": [
+            "ownership"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "with",
+            "prime",
+            "rate",
+            "shock",
+            "stress",
+            "tests,",
+            "estimate"
+          ],
+          "actual": [
+            "with",
+            "prime",
+            "rate",
+            "shock",
+            "stress",
+            "tests,",
+            "estimate"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "trade-in",
+            "valuations,"
+          ],
+          "actual": [
+            "trade",
+            "invaluations,"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "export",
+            "spec"
+          ],
+          "actual": [
+            "export",
+            "spec"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "sheets,"
+          ],
+          "actual": [
+            "sheets"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "and",
+            "govern"
+          ],
+          "actual": [
+            "and",
+            "govern"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "POPIA"
+          ],
+          "actual": [
+            "poppier"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "privacy",
+            "controls."
+          ],
+          "actual": [
+            "privacy",
+            "controls."
+          ]
+        }
+      ],
+      "normalized_reference": "Welcome to AutoSpec South Africa, the enterprise automotive intelligence platform. Switch dealer and fleet tenants, inspect verified trims, compare integer-cent Total Cost of Ownership with prime rate shock stress tests, estimate trade-in valuations, export spec sheets, and govern POPIA privacy controls.",
+      "normalized_hypothesis": "Welcome to Autospec South Africa, the Enterprise Automotive Intelligence Platform. Switch dealer and fleet tenants inspect verified trims, compare integer sent total cost of ownership with prime rate shock stress tests, estimate trade invaluations, export spec sheets and govern poppier privacy controls."
+    },
+    "audio_quality_audit": {
+      "duration_sec": 17.935,
+      "sample_rate_hz": 24000,
+      "num_samples": 430431,
+      "clipping_ratio": 0.0,
+      "clipped_samples": 0,
+      "dropout_count": 0,
+      "dropout_duration_sec": 0.0,
+      "rms_jump_count": 37,
+      "integrated_lufs": -20.87,
+      "dc_offset": 1e-05,
+      "quality_score": 70.0,
+      "is_acceptable": true,
+      "issues": [
+        "Sudden gain fluctuations detected: 37 abrupt RMS jumps (> 18 dB).",
+        "Sub-10ms transient clicks or chunk-boundary discontinuities detected: 57 instances."
+      ],
+      "transient_click_count": 57,
+      "plosive_pop_count": 0,
+      "presence_ratio_db": -8.24,
+      "sibilance_centroid_hz": 5069.5
+    },
+    "custom_dictionary_applied": {},
+    "recommended_dictionary_entries": {
+      "autospec": "ˌɔːɾoʊspˈɛk",
+      "enterprise": "ˈɛntɚpɹˌaɪz",
+      "automotive": "ˌɔːɾoʊmˈoʊɾɪv",
+      "intelligence": "ɪntˈɛlɪʤəns",
+      "platform": "plˈætfɔːɹm",
+      "tenants": "tˈɛnənts",
+      "integer-cent": "ˈɪntɪʤɚsˈɛnt",
+      "total": "tˈoʊɾəl",
+      "cost": "kˈɔst",
+      "ownership": "ˈoʊnɚʃˌɪp",
+      "trade-in": "tɹˈeɪdˈɪn",
+      "valuations": "vˌæljuːˈeɪʃənz",
+      "sheets": "ʃˈiːts",
+      "popia": "ˈpɒpiə"
+    },
+    "user_decision_prompt": "Script adherence (63.41%) is below 85.0% or statutory compliance failed (False). Apply `recommended_dictionary_entries` via `--entry`, switch `--cadence deliberate`, or re-run with `--auto-retry`."
+  },
+  "preset_export": {
+    "id": "custom_studio_pipeline",
+    "title": "CIP Voice Studio Pipeline Script",
+    "domain": "Custom Conversational Flow",
+    "language": "en-GB",
+    "script": "Welcome to AutoSpec South Africa, the enterprise automotive intelligence platform. Switch dealer and fleet tenants, inspect verified trims, compare integer-cent Total Cost of Ownership with prime rate shock stress tests, estimate trade-in valuations, export spec sheets, and govern POPIA privacy controls.",
+    "mandatory_keywords": [
+      "popia",
+      "recorded",
+      "quality",
+      "compliance"
+    ],
+    "expected_wrylies": []
+  }
+}
