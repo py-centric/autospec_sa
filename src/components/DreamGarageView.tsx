@@ -79,7 +79,7 @@ export function DreamGarageView({
   const handleApplyPreset = (presetId: string) => {
     const preset = DREAM_GARAGE_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
-    onUpdateRoadmap(JSON.parse(JSON.stringify(preset.roadmap)) as DreamGarageRoadmap);
+    onUpdateRoadmap(structuredClone(preset.roadmap));
   };
 
   const handleUpdateMilestone = (

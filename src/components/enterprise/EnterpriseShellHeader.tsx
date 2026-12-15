@@ -159,7 +159,7 @@ export function EnterpriseShellHeader({
       </div>
 
       {/* Row 2: Main Brand + Navigation + Theme & Shortcuts */}
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 h-14 flex flex-wrap items-center justify-between gap-4 min-w-0">
+      <div className="w-[92%] max-w-none mx-auto px-2 sm:px-6 min-h-14 py-2 sm:py-0 flex flex-wrap items-center justify-between gap-2 sm:gap-4 min-w-0">
         <button
           type="button"
           onClick={() => onNavigate('catalog')}
@@ -216,13 +216,13 @@ export function EnterpriseShellHeader({
           })}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap">
           <span className="hidden xl:inline-flex items-center gap-1 text-[11px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 px-2 py-1 rounded">
             <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
             Verified 2026-12-07
           </span>
 
-          <div className="inline-flex items-center gap-1.5 min-w-0">
+          <div className="inline-flex items-center gap-1 sm:gap-1.5 min-w-0">
             <span className="text-slate-500 dark:text-slate-400 hidden sm:inline-flex" aria-hidden="true">
               {theme === 'dark' ? (
                 <Moon className="w-3.5 h-3.5" />
@@ -240,7 +240,7 @@ export function EnterpriseShellHeader({
               data-testid="theme-selector"
               value={theme}
               onChange={(e) => onChangeTheme(e.target.value as EnterpriseTheme)}
-              className="min-h-[34px] max-w-[140px] px-2.5 py-1 text-xs font-semibold rounded-md border border-[#E2DFEE] dark:border-[#273247] bg-[#F8F7FC] dark:bg-[#111827] text-slate-800 dark:text-slate-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] truncate"
+              className="min-h-[34px] max-w-[105px] sm:max-w-[140px] px-2 sm:px-2.5 py-1 text-xs font-semibold rounded-md border border-[#E2DFEE] dark:border-[#273247] bg-[#F8F7FC] dark:bg-[#111827] text-slate-800 dark:text-slate-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] truncate"
             >
               <option value="dark">Obsidian Dark</option>
               <option value="light">Daylight Ivory</option>
