@@ -146,31 +146,33 @@ export function VehicleQrCodePanel({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-        {/* Scannable QR Preview with mandatory high-contrast white quiet zone */}
+        {/* Scannable QR Preview with compact high-contrast white quiet zone */}
         <div className="md:col-span-4 flex flex-col items-center justify-center">
-          <div className="p-3.5 rounded-lg bg-white border border-slate-200 shadow-xs flex flex-col items-center gap-2">
+          <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-[#0E121A] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col items-center gap-2">
             {qrError ? (
-              <div className="w-[180px] h-[180px] flex items-center justify-center text-center text-xs text-[#C93B2B] px-3">
+              <div className="w-[180px] h-[180px] flex items-center justify-center text-center text-xs text-[#C93B2B] dark:text-[#EF5340] px-3">
                 {qrError}
               </div>
             ) : qrDataUrl ? (
-              <img
-                loading="lazy"
-                decoding="async"
-                src={qrDataUrl}
-                alt={`QR code linking to ${vehicle.year} ${vehicle.brand} ${vehicle.model} specifications`}
-                data-testid="vehicle-qr-code-image"
-                width={184}
-                height={184}
-                className="w-[184px] h-[184px] block"
-              />
+              <div className="p-2 rounded bg-white">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={qrDataUrl}
+                  alt={`QR code linking to ${vehicle.year} ${vehicle.brand} ${vehicle.model} specifications`}
+                  data-testid="vehicle-qr-code-image"
+                  width={184}
+                  height={184}
+                  className="w-[184px] h-[184px] block"
+                />
+              </div>
             ) : (
-              <div className="w-[184px] h-[184px] flex items-center justify-center text-xs text-slate-500">
+              <div className="w-[184px] h-[184px] flex items-center justify-center text-xs text-slate-500 dark:text-slate-400">
                 Generating QR…
               </div>
             )}
-            <div className="text-[11px] font-mono text-slate-700 text-center leading-tight">
-              <div className="font-bold text-slate-900">
+            <div className="text-[11px] font-mono text-slate-700 dark:text-slate-300 text-center leading-tight">
+              <div className="font-bold text-slate-900 dark:text-white">
                 {vehicle.brand} {vehicle.model}
               </div>
               <div className="tabular-nums text-slate-500">

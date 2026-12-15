@@ -307,7 +307,7 @@ export default function App() {
         shortcutsTriggerRef={shortcutsTriggerRef}
       />
 
-      <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <main className="flex-1 w-[92%] max-w-none mx-auto px-4 sm:px-6 py-6 space-y-6">
         <EnterpriseOnboardingBanner
           profile={onboardingProfile}
           open={showOnboarding}
@@ -444,7 +444,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-[#E2DFEE] dark:border-[#1F2937] bg-white dark:bg-[#111827] py-4 px-4 sm:px-6 text-xs text-slate-600 dark:text-slate-400 no-print">
-        <div className="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div className="w-[92%] max-w-none mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
             <span className="font-semibold text-slate-900 dark:text-slate-100">
               {BRAND_CONFIG.name} SA
@@ -484,8 +484,15 @@ export default function App() {
           onUnitSystemChange={setUnitSystem}
           profile={onboardingProfile}
           isSaved={savedIds.includes(inspectVehicle.id)}
+          isCompared={compareIds.includes(inspectVehicle.id)}
+          compareCount={compareIds.length}
           isOwnedInMyGarage={ownedCars.some((c) => c.vehicleId === inspectVehicle.id)}
           onToggleSave={handleToggleSave}
+          onToggleCompare={handleToggleCompare}
+          onOpenCompare={() => {
+            setInspectVehicle(null);
+            setActiveSection('compare');
+          }}
           onAddToMyGarage={(v) => {
             setOwnedCars((prev) =>
               prev.some((c) => c.vehicleId === v.id)

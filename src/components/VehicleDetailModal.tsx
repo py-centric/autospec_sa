@@ -33,6 +33,7 @@ import {
   Box,
   QrCode,
   Gavel,
+  Scale,
 } from 'lucide-react';
 import { SA_VEHICLES } from '../data/saVehicles';
 import {
@@ -154,10 +155,14 @@ interface VehicleDetailModalProps {
   compatibility?: CompatibilityResult;
   showCompatibility?: boolean;
   isSaved?: boolean;
+  isCompared?: boolean;
+  compareCount?: number;
   isInDreamGarage?: boolean;
   isOwnedInMyGarage?: boolean;
   recallFocusNonce?: number;
   onToggleSave?: (vehicleId: string) => void;
+  onToggleCompare?: (vehicleId: string) => void;
+  onOpenCompare?: () => void;
   onAddToDreamGarage?: (vehicle: VehicleListing) => void;
   onAddToMyGarage?: (vehicle: VehicleListing) => void;
   onOpenFriendRecommend?: (vehicle: VehicleListing) => void;
@@ -191,10 +196,14 @@ export function VehicleDetailModal({
   compatibility,
   showCompatibility = false,
   isSaved = false,
+  isCompared = false,
+  compareCount = 0,
   isInDreamGarage = false,
   isOwnedInMyGarage = false,
   recallFocusNonce = 0,
   onToggleSave,
+  onToggleCompare,
+  onOpenCompare,
   onAddToDreamGarage,
   onAddToMyGarage,
   onOpenFriendRecommend,
@@ -823,6 +832,40 @@ export function VehicleDetailModal({
                   aria-hidden="true"
                 />
                 <span>{isSaved ? 'Saved' : 'Save'}</span>
+              </button>
+            )}
+
+            {onToggleCompare && (
+              <button
+                type="button"
+                data-testid="modal-compare-toggle-btn"
+                aria-pressed={isCompared}
+                onClick={() => onToggleCompare(vehicle.id)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
+                  isCompared
+                    ? 'border-[#C93B2B] dark:border-[#EF5340] bg-[#C93B2B]/10 dark:bg-[#EF5340]/20 text-[#C93B2B] dark:text-[#EF5340]'
+                    : 'border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                <Scale className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isCompared ? 'In Compare' : 'Add to Compare'}</span>
+              </button>
+            )}
+
+            {onOpenCompare && (
+              <button
+                type="button"
+                data-testid="modal-open-compare-btn"
+                onClick={() => {
+                  if (!isCompared && onToggleCompare) {
+                    onToggleCompare(vehicle.id);
+                  }
+                  onOpenCompare();
+                }}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-md border border-[#5B21B6]/50 dark:border-[#7C3AED]/60 bg-[#5B21B6]/10 dark:bg-[#7C3AED]/20 text-[#5B21B6] dark:text-[#C4B5FD] hover:bg-[#5B21B6]/20 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <BarChart3 className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Compare Now ({compareCount > 0 ? compareCount : 1})</span>
               </button>
             )}
 

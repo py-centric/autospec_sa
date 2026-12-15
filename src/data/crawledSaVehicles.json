@@ -1,0 +1,270 @@
+{
+  "syncedAt": "2026-12-15T08:03:09.150Z",
+  "totalCatalog": 30,
+  "imagesFetched": 22,
+  "pricesVerified": 0,
+  "vehicles": {
+    "toyota-hilux-sa": {
+      "id": "toyota-hilux-sa",
+      "basePriceZar": 379700,
+      "basePriceCents": "37970000",
+      "imageUrl": "./images/vehicles/toyota-hilux-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Toyota/Hilux/360",
+      "priceRefreshStatus": "unreachable"
+    },
+    "toyota-corolla-cross-sa": {
+      "id": "toyota-corolla-cross-sa",
+      "basePriceZar": 429100,
+      "basePriceCents": "42910000",
+      "imageUrl": "./images/vehicles/toyota-corolla-cross-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Toyota/Corolla-Cross/724",
+      "priceRefreshStatus": "unreachable"
+    },
+    "toyota-fortuner-sa": {
+      "id": "toyota-fortuner-sa",
+      "basePriceZar": 692800,
+      "basePriceCents": "69280000",
+      "imageUrl": "./images/vehicles/toyota-fortuner-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Toyota/Fortuner/359",
+      "priceRefreshStatus": "unreachable"
+    },
+    "volkswagen-polo-vivo-sa": {
+      "id": "volkswagen-polo-vivo-sa",
+      "basePriceZar": 271900,
+      "basePriceCents": "27190000",
+      "imageUrl": "./images/vehicles/volkswagen-polo-vivo-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Volkswagen/Polo-Vivo/398",
+      "priceRefreshStatus": "unreachable"
+    },
+    "volkswagen-polo-sa": {
+      "id": "volkswagen-polo-sa",
+      "basePriceZar": 373800,
+      "basePriceCents": "37380000",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Volkswagen/Polo/397",
+      "priceRefreshStatus": "unreachable"
+    },
+    "volkswagen-golf-sa": {
+      "id": "volkswagen-golf-sa",
+      "basePriceZar": 580900,
+      "basePriceCents": "58090000",
+      "imageUrl": "./images/vehicles/volkswagen-golf-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Volkswagen/Golf/393",
+      "priceRefreshStatus": "unreachable"
+    },
+    "suzuki-swift-sa": {
+      "id": "suzuki-swift-sa",
+      "basePriceZar": 228900,
+      "basePriceCents": "22890000",
+      "imageUrl": "./images/vehicles/suzuki-swift-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Suzuki/Swift/342",
+      "priceRefreshStatus": "unreachable"
+    },
+    "ford-ranger-sa": {
+      "id": "ford-ranger-sa",
+      "basePriceZar": 593700,
+      "basePriceCents": "59370000",
+      "imageUrl": "./images/vehicles/ford-ranger-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Ford/Ranger/112",
+      "priceRefreshStatus": "unreachable"
+    },
+    "isuzu-d-max-sa": {
+      "id": "isuzu-d-max-sa",
+      "basePriceZar": 433860,
+      "basePriceCents": "43386000",
+      "imageUrl": "./images/vehicles/isuzu-d-max-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Isuzu/D-Max/664",
+      "priceRefreshStatus": "unreachable"
+    },
+    "chery-tiggo-cross-sa": {
+      "id": "chery-tiggo-cross-sa",
+      "basePriceZar": 279900,
+      "basePriceCents": "27990000",
+      "imageUrl": "./images/vehicles/chery-tiggo-cross-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Chery/Tiggo-Cross/845",
+      "priceRefreshStatus": "unreachable"
+    },
+    "haval-jolion-pro-sa": {
+      "id": "haval-jolion-pro-sa",
+      "basePriceZar": 392150,
+      "basePriceCents": "39215000",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Haval/Jolion-Pro/823",
+      "priceRefreshStatus": "unreachable"
+    },
+    "hyundai-grand-i10-sa": {
+      "id": "hyundai-grand-i10-sa",
+      "basePriceZar": 227400,
+      "basePriceCents": "22740000",
+      "imageUrl": "./images/vehicles/hyundai-grand-i10-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Hyundai/Grand-i10/411",
+      "priceRefreshStatus": "unreachable"
+    },
+    "hyundai-tucson-sa": {
+      "id": "hyundai-tucson-sa",
+      "basePriceZar": 559900,
+      "basePriceCents": "55990000",
+      "imageUrl": "./images/vehicles/hyundai-tucson-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Hyundai/Tucson/521",
+      "priceRefreshStatus": "unreachable"
+    },
+    "byd-atto-3-sa": {
+      "id": "byd-atto-3-sa",
+      "basePriceZar": 746900,
+      "basePriceCents": "74690000",
+      "imageUrl": "./images/vehicles/byd-atto-3-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/BYD/Atto-3/795",
+      "priceRefreshStatus": "unreachable"
+    },
+    "volvo-ex30-sa": {
+      "id": "volvo-ex30-sa",
+      "basePriceZar": 755000,
+      "basePriceCents": "75500000",
+      "imageUrl": "./images/vehicles/volvo-ex30-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Volvo/EX30/791",
+      "priceRefreshStatus": "unreachable"
+    },
+    "bmw-3-series-sa": {
+      "id": "bmw-3-series-sa",
+      "basePriceZar": 920230,
+      "basePriceCents": "92023000",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/BMW/3-Series/38",
+      "priceRefreshStatus": "unreachable"
+    },
+    "toyota-starlet-sa": {
+      "id": "toyota-starlet-sa",
+      "basePriceZar": 289000,
+      "basePriceCents": "28900000",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Toyota/Starlet/701",
+      "priceRefreshStatus": "unreachable"
+    },
+    "toyota-urban-cruiser-sa": {
+      "id": "toyota-urban-cruiser-sa",
+      "basePriceZar": 342700,
+      "basePriceCents": "34270000",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Toyota/Urban-Cruiser/712",
+      "priceRefreshStatus": "unreachable"
+    },
+    "suzuki-jimny-sa": {
+      "id": "suzuki-jimny-sa",
+      "basePriceZar": 441900,
+      "basePriceCents": "44190000",
+      "imageUrl": "./images/vehicles/suzuki-jimny-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Suzuki/Jimny/340",
+      "priceRefreshStatus": "unreachable"
+    },
+    "suzuki-fronx-sa": {
+      "id": "suzuki-fronx-sa",
+      "basePriceZar": 303900,
+      "basePriceCents": "30390000",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Suzuki/Fronx/798",
+      "priceRefreshStatus": "unreachable"
+    },
+    "kia-sonet-sa": {
+      "id": "kia-sonet-sa",
+      "basePriceZar": 294995,
+      "basePriceCents": "29499500",
+      "imageUrl": "./images/vehicles/kia-sonet-sa.png",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Kia/Sonet/716",
+      "priceRefreshStatus": "unreachable"
+    },
+    "mazda-cx-5-sa": {
+      "id": "mazda-cx-5-sa",
+      "basePriceZar": 578250,
+      "basePriceCents": "57825000",
+      "imageUrl": "./images/vehicles/mazda-cx-5-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Mazda/CX-5/234",
+      "priceRefreshStatus": "unreachable"
+    },
+    "nissan-navara-sa": {
+      "id": "nissan-navara-sa",
+      "basePriceZar": 618000,
+      "basePriceCents": "61800000",
+      "imageUrl": "./images/vehicles/nissan-navara-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Nissan/Navara/280",
+      "priceRefreshStatus": "unreachable"
+    },
+    "ford-everest-sa": {
+      "id": "ford-everest-sa",
+      "basePriceZar": 825000,
+      "basePriceCents": "82500000",
+      "imageUrl": "./images/vehicles/ford-everest-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Ford/Everest/106",
+      "priceRefreshStatus": "unreachable"
+    },
+    "chery-tiggo-7-sa": {
+      "id": "chery-tiggo-7-sa",
+      "basePriceZar": 415900,
+      "basePriceCents": "41590000",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Chery/Tiggo-7/866",
+      "priceRefreshStatus": "unreachable"
+    },
+    "omoda-c5-sa": {
+      "id": "omoda-c5-sa",
+      "basePriceZar": 349900,
+      "basePriceCents": "34990000",
+      "imageUrl": "./images/vehicles/omoda-c5-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Omoda/C5/785",
+      "priceRefreshStatus": "unreachable"
+    },
+    "mahindra-pik-up-sa": {
+      "id": "mahindra-pik-up-sa",
+      "basePriceZar": 301599,
+      "basePriceCents": "30159900",
+      "imageUrl": "./images/vehicles/mahindra-pik-up-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Mahindra/Pik-Up/629",
+      "priceRefreshStatus": "unreachable"
+    },
+    "mercedes-benz-c-class-sa": {
+      "id": "mercedes-benz-c-class-sa",
+      "basePriceZar": 943506,
+      "basePriceCents": "94350600",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Mercedes-Benz/C-Class/242",
+      "priceRefreshStatus": "unreachable"
+    },
+    "byd-dolphin-sa": {
+      "id": "byd-dolphin-sa",
+      "basePriceZar": 605900,
+      "basePriceCents": "60590000",
+      "imageUrl": "./images/vehicles/byd-dolphin-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/BYD/Dolphin/822",
+      "priceRefreshStatus": "unreachable"
+    },
+    "toyota-rumion-sa": {
+      "id": "toyota-rumion-sa",
+      "basePriceZar": 314100,
+      "basePriceCents": "31410000",
+      "imageUrl": "./images/vehicles/toyota-rumion-sa.jpg",
+      "verifiedAt": "2026-12-07",
+      "sourceUrl": "https://topauto.co.za/car-prices/Toyota/Rumion/733",
+      "priceRefreshStatus": "unreachable"
+    }
+  }
+}

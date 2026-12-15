@@ -1,12 +1,41 @@
 import { VehicleListing, HistoricalModel, BrandProfile, UpcomingLaunch } from '../types/vehicle';
 import { SA_NAMEPLATE_TIMELINES } from './saTechnicalData';
 import { VERIFIED_SA_VEHICLES_DEC2026 } from './verifiedSaVehicles';
+import crawledVehiclesSnapshot from './crawledSaVehicles.json';
 
 export { SA_NAMEPLATE_TIMELINES };
 
 export const HERO_IMAGE = './src/assets/images/hero_sa_performance_gt_1796462146249.jpg';
 
-export const SA_VEHICLES: VehicleListing[] = VERIFIED_SA_VEHICLES_DEC2026;
+const CRAWLED_PATCHES = (crawledVehiclesSnapshot.vehicles ?? {}) as Record<
+  string,
+  {
+    basePriceZar?: number | null;
+    basePriceCents?: string | null;
+    imageUrl?: string;
+    verifiedAt?: string;
+  }
+>;
+
+export const SA_VEHICLES: VehicleListing[] = VERIFIED_SA_VEHICLES_DEC2026.map((vehicle) => {
+  const patch = CRAWLED_PATCHES[vehicle.id];
+  if (!patch) return vehicle;
+  const nextImage = patch.imageUrl || vehicle.imageUrl;
+  const nextGallery =
+    patch.imageUrl && vehicle.galleryImages.length > 0
+      ? vehicle.galleryImages.map((img, idx) =>
+          idx === 0 ? { ...img, url: patch.imageUrl! } : img
+        )
+      : vehicle.galleryImages;
+  return {
+    ...vehicle,
+    imageUrl: nextImage,
+    galleryImages: nextGallery,
+    ...(typeof patch.basePriceZar === 'number' ? { basePriceZar: patch.basePriceZar } : {}),
+    ...(patch.basePriceCents ? { basePriceCents: BigInt(patch.basePriceCents) } : {}),
+    ...(patch.verifiedAt ? { verifiedAt: patch.verifiedAt } : {}),
+  };
+});
 
 export const HISTORICAL_MODELS: HistoricalModel[] = [
   {

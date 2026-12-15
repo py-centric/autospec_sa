@@ -1,0 +1,23 @@
+# AutoSpec SA Deterministic Vehicle Price & Wikimedia Commons Media Crawler
+# Validate: webcrawler run crawler/crawl_sa_vehicles.wc --dry-run
+# Run headless: webcrawler run crawler/crawl_sa_vehicles.wc --strict
+
+goto "https://topauto.co.za/car-prices/Toyota/Hilux/360"
+wait for_selector "h1", 10000
+verify "h1" exists
+extract "h1" as hilux_title
+
+goto "https://topauto.co.za/car-prices/Volkswagen/Polo-Vivo/398"
+wait for_selector "h1", 10000
+verify "h1" exists
+extract "h1" as polo_vivo_title
+
+goto "https://topauto.co.za/car-prices/Ford/Ranger/112"
+wait for_selector "h1", 10000
+verify "h1" exists
+extract "h1" as ranger_title
+
+goto "https://commons.wikimedia.org/w/index.php?search=Toyota+Hilux&title=Special:MediaSearch&type=image"
+wait for_selector "main", 10000
+extract "img" as wikimedia_hilux_thumbs
+print "AutoSpec crawl script completed cleanly"

@@ -158,18 +158,18 @@ export function VehiclePdfReportSheet({
       aria-label="Formatted vehicle specification PDF report"
       className={
         showScreenPreview
-          ? 'print-pdf-report-sheet print-pdf-preview-active rounded-lg border border-slate-300 dark:border-slate-700 bg-white text-slate-950 p-5 sm:p-7 shadow-md space-y-6'
+          ? 'print-pdf-report-sheet print-pdf-preview-active rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E121A] text-slate-950 dark:text-slate-100 p-5 sm:p-7 shadow-md space-y-6'
           : 'print-pdf-report-sheet print-only-pdf-report bg-white text-slate-950 space-y-6'
       }
     >
       {/* Screen-only Preview Controls Bar */}
       {showScreenPreview && (
-        <div className="no-print flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+        <div className="no-print flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <div className="text-xs font-mono text-slate-500">
+            <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
               A4 Print-Styled Specification Report Preview
             </div>
-            <div className="font-display text-sm font-bold text-slate-900">
+            <div className="font-display text-sm font-bold text-slate-900 dark:text-white">
               Includes Technical Specs, Elemental Weights, OEM Tyre Comparison &amp; 5-Year Market Value Trend
             </div>
           </div>

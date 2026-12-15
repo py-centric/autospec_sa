@@ -110,6 +110,10 @@
   display: none;
 }
 
+.print-only-pdf-report {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -167,6 +171,10 @@ html[data-calm="true"] {
     border-bottom: 2px solid #0F172A;
     padding-bottom: 8px;
     margin-bottom: 14px;
+  }
+
+  .print-only-pdf-report {
+    display: block !important;
   }
 
   table {
